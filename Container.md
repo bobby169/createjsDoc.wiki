@@ -5,7 +5,7 @@
 - `mode=1`，将遵守mouseEnabled和mouseChildren属性值。
 - `mode=2`，会排除DisplayObject没有mouse event listeners 或DisplayObject:Cursor:Property属性的显示对象。也就是说，只包括通常会拦截鼠标交互的对象。在某些情况下，这可以通过减少需要测试的显示对象的数量来显著提高性能。
 
-这个方法同时解释了hitarea和mask。
+这个方法同时解释了`hitarea`和`mask`。
 
 ## getObjectUnderPoint ( x  y  mode ) DisplayObject
 与`getObjectsEnderPoint`类似，但只返回最上面的显示对象。这比`getObjectsUnderPoint（）`运行得快得多，但仍然可能是一个昂贵的操作。
