@@ -35,3 +35,13 @@ if (target && !dead) {
   }
 }
 ```
+
+因为这种点与面进行碰撞检测，与实际的面与面进行碰撞检测有较大的误差。可以把障碍物中添加一个hitbox比实际的障碍物大一号
+
+```javascript
+var wall = new lib.Wall();
+wall.hitArea.visible = false;
+wall.cache(0, 0, 190, 640);
+wallImg = wall.cacheCanvas;
+wallHitArea = wall.hitArea;
+```
