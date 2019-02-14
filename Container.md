@@ -1,3 +1,5 @@
+Container中有一个`this.children = []`的数组
+
 ## Container.getObjectsUnderPoint ( x  y  [mode=0] ) Array
 返回此Container中指定坐标(x,y)下所有DisplayObject的数组。如果该Container中的DisplayObject设置mouseEnabled = true将会忽略。数组将按可视深度的顺序排序，最上面的DisplayObject索引为0。这是用最基础的形状检查，并且运行起来可能是一个昂贵的操作，所以你最好小心使用它。例如，if testing for objects under the mouse, test on tick (instead of on stagemousemove), and only if the mouse's position has changed.
 
@@ -6,6 +8,14 @@
 - `mode=2`，会排除DisplayObject没有mouse event listeners 或DisplayObject:Cursor:Property属性的显示对象。也就是说，只包括通常会拦截鼠标交互的对象。在某些情况下，这可以通过减少需要测试的显示对象的数量来显著提高性能。
 
 这个方法同时解释了`hitarea`和`mask`。
+
+#### [Container.protype.hitTest源码](https://www.createjs.com/docs/easeljs/files/easeljs_display_Container.js.html#l37)
+```javascript
+Container.prototype.hitTest = function(x, y) {
+  // TODO: optimize to use the fast cache check where possible.
+  return (this.getObjectUnderPoint(x, y) != null);
+};
+```
 
 ## getObjectUnderPoint ( x  y  mode ) DisplayObject
 与`getObjectsEnderPoint`类似，但只返回最上面的显示对象。这比`getObjectsUnderPoint（）`运行得快得多，但仍然可能是一个昂贵的操作。
