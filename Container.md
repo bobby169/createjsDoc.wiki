@@ -6,3 +6,21 @@
 - `mode=2`，会排除DisplayObject没有mouse event listeners 或DisplayObject:Cursor:Property属性的显示对象。也就是说，只包括通常会拦截鼠标交互的对象。在某些情况下，这可以通过减少需要测试的显示对象的数量来显著提高性能。
 
 这个方法同时解释了hitarea和mask。
+
+## getObjectUnderPoint ( x  y  mode ) DisplayObject
+与`getObjectsEnderPoint`类似，但只返回最上面的显示对象。这比`getObjectsUnderPoint（）`运行得快得多，但仍然可能是一个昂贵的操作。
+
+有的游戏的就可以getObjectUnderPoint来进行粗略的碰撞检测，如[TrashDash](https://github.com/CreateJS/AdobeAnimateDemo/tree/master/TrashDash)这个游戏
+
+```javascript
+var target = obstacles.getObjectUnderPoint(hero.x, hero.y, 1);
+if (target && !dead) {
+  if (target.trash) {
+    target.parent.removeChild(target);
+    changeWeight(0.2);
+    playSound("crunch");
+  } else if (!inDash) {
+    die();
+  }
+}
+```
