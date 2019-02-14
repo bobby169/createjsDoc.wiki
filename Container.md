@@ -1,4 +1,5 @@
-Container中有一个`this.children = []`的数组
+## Container实质
+Container中有一个`this.children = []`的数组，Container的作用就是向children数组中`addChild`，`removeChild`，`removeAllChildren`，`sortChildren`，`getChildIndex`，`swapChildrenAt`，`setChildIndex`等操作
 
 ## Container.getObjectsUnderPoint ( x  y  [mode=0] ) Array
 返回此Container中指定坐标(x,y)下所有DisplayObject的数组。如果该Container中的DisplayObject设置mouseEnabled = true将会忽略。数组将按可视深度的顺序排序，最上面的DisplayObject索引为0。这是用最基础的形状检查，并且运行起来可能是一个昂贵的操作，所以你最好小心使用它。例如，if testing for objects under the mouse, test on tick (instead of on stagemousemove), and only if the mouse's position has changed.
