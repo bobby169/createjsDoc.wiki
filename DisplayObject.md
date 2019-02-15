@@ -18,7 +18,7 @@ var point = displayObject.localToGlobal(100, 100);
 displayObject.x = 300;
 displayObject.y = 200;
 stage.addChild(displayObject);
-var point = displayObject.globalToLocal(100, 100);
+var point = displayObject.globalToLocal(100, 100); 
 // Results in x=-200, y=-100
 ```
 转换后的位置是相对于displayObject来说
@@ -30,4 +30,42 @@ p.localToLocal = function(x, y, target) {
   pt = this.localToGlobal(x, y);
   return target.globalToLocal(pt.x, pt.y);
 };
+```
+
+比如下面示例
+
+```javascript
+var arm;
+
+var game = new hb.Game({
+  width:640,
+  height:640,
+  response:false//发现如果response就会出问题
+},{
+  create:function () {
+    target = game.stage.addChild(new createjs.Shape());
+    target.graphics.beginFill("red").drawCircle(0,0,45)
+      .beginFill("white").drawCircle(0,0,30)
+      .beginFill("red").drawCircle(0,0,15);
+    target.x = 100;
+    target.y = 180;
+
+    arm = game.stage.addChild(new createjs.Shape());
+    arm.graphics.beginFill("black").drawRect(-2,-2,100,4)
+      .beginFill("blue").drawCircle(100,0,8);
+    arm.x = 180;
+    arm.y = 100;
+  },
+  update:function (g,e) {
+    arm.rotation += 1;
+
+    target.alpha = 0.2;
+    //因为arm和target都是的父级都是game.stage，target要相对于平级的一个点做hitTest，所以用localToLocal方法
+   
+    var pt = arm.localToLocal(100,0,target);
+
+    //始终记住hitTest(localX,localY)中的参数必须为local坐标
+    if (target.hitTest(pt.x, pt.y)) { target.alpha = 1; }
+  }
+})
 ```
