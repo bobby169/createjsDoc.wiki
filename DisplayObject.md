@@ -26,8 +26,8 @@ var point = displayObject.globalToLocal(100, 100);
 ## localToLocal ( x  y  target  [pt] ) Point
 
 ```javascript
-p.localToLocal = function(x, y, target, pt) {
-  pt = this.localToGlobal(x, y, pt);
-  return target.globalToLocal(pt.x, pt.y, pt);
+p.localToLocal = function(x, y, target) {
+  pt = this.localToGlobal(x, y);
+  return target.globalToLocal(pt.x, pt.y);
 };
 ```
