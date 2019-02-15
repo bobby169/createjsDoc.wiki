@@ -8,7 +8,7 @@ stage.addChild(displayObject);
 var point = displayObject.localToGlobal(100, 100);
 // Results in x=400, y=300
 ```
-此示例即为把displayObject的坐标与全局坐标stage中的坐标x=100,y=100进行转换
+此示例即为把displayObject**自身的坐标**与全局坐标stage中某一坐标（x=100,y=100）进行转换，转换后的位置是相对于stage来说
 
 ## globalToLocal ( x  y  [pt] ) Point
 
@@ -21,3 +21,4 @@ stage.addChild(displayObject);
 var point = displayObject.globalToLocal(100, 100);
 // Results in x=-200, y=-100
 ```
+转换后的位置是相对于displayObject来说
