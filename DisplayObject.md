@@ -22,3 +22,12 @@ var point = displayObject.globalToLocal(100, 100);
 // Results in x=-200, y=-100
 ```
 转换后的位置是相对于displayObject来说
+
+## localToLocal ( x  y  target  [pt] ) Point
+
+```javascript
+p.localToLocal = function(x, y, target, pt) {
+  pt = this.localToGlobal(x, y, pt);
+  return target.globalToLocal(pt.x, pt.y, pt);
+};
+```
