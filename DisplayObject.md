@@ -18,7 +18,7 @@ var point = displayObject.localToGlobal(100, 100);
 displayObject.x = 300;
 displayObject.y = 200;
 stage.addChild(displayObject);
-var point = displayObject.globalToLocal(100, 100); 
+var point = displayObject.globalToLocal(100, 100); // 假设100，100为当前鼠标的坐标，则返回的是当前鼠标坐标相对于此displayObject的坐标
 // Results in x=-200, y=-100
 ```
 转换后的位置是相对于displayObject来说
