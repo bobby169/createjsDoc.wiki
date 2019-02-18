@@ -21,6 +21,8 @@ createjs.Ticker.addEventListener("tick", handleTick);
 createjs.Ticker.addEventListener("tick", handleTick);
 createjs.Ticker.paused = true;
 function handleTick(event) {
-  console.log(event.paused,createjs.Ticker.getTime(false),createjs.Ticker.getTime(true));
+  console.log(event.paused)
+  console.log(createjs.Ticker.getTime(false)) // 增长
+  console.log(createjs.Ticker.getTime(true)) // 不增长
 }
 ```
