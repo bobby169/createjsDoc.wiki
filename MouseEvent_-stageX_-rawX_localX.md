@@ -1,4 +1,5 @@
 # MouseEvent
+Passed as the parameter to all mouse/pointer/touch related events. For a listing of mouse events and their properties,
 
 ## stageX
 stage上标准坐标位置，取值为范围是0~stage.width
