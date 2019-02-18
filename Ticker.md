@@ -26,3 +26,16 @@ function handleTick(event) {
   console.log(createjs.Ticker.getTime(true)) // 不增长
 }
 ```
+
+## timingMode
+
+```javascript
+createjs.Ticker.framerate = 10
+// createjs.Ticker.timingMode = createjs.Ticker.TIMEOUT; // 默认是这种模式
+
+// 如果timingMode = createjs.Ticker.RAF,则忽略上面的framerate; fps = 60;
+createjs.Ticker.timingMode = createjs.Ticker.RAF
+
+// 如果要用上面的framerate生效必须用RAF_SYNCHED, 最好createjs.Ticker.framerate设为10, 12, 15, 20, 30中的一个值，不然会有性能问题
+createjs.Ticker.timingMode = createjs.Ticker.RAF_SYNCHED
+```
