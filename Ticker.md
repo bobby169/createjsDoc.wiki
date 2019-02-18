@@ -12,3 +12,15 @@ createjs.Ticker.framerate = 10
 
 ## maxDelta
 定Tick事件对象中Delta属性的最大值。这在构建基于时间的动画和系统时很有用，以防止由后台选项卡、系统睡眠、警报对话框或其他阻塞例程造成的大时间间隔引起的问题。预期帧持续时间的两倍通常是一个有效值（例如，当以40fps运行时，maxdelta=50）。
+
+## paused
+When the ticker is paused, all listeners will still receive a tick event, but the paused property of the event will be true. Also, while paused the runTime will not increase. See tick, getTime, and getEventTime for more info.
+
+```javascript
+createjs.Ticker.addEventListener("tick", handleTick);
+createjs.Ticker.addEventListener("tick", handleTick);
+createjs.Ticker.paused = true;
+function handleTick(event) {
+  console.log(event.paused,createjs.Ticker.getTime(false),createjs.Ticker.getTime(true));
+}
+```
