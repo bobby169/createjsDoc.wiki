@@ -26,3 +26,5 @@ mc.timeline.addTween(
 
 mc.gotoAndPlay("start");
 ```
+It is recommended to use `tween.to()` to animate and set properties (use no duration to have it set immediately), and the `tween.wait()` method to create delays between animations. Note that using the `tween.set()` method to affect properties 可能无法提供所需的结果.
+
