@@ -36,3 +36,6 @@ movieclip将只显示一个帧（由startposition属性确定）。
 
 ## MovieClip.SYNCHED = "synched";
 movieclip只有在其父级前进时才会前进，并且将与父级movieclip的位置同步。
+
+## startPosition
+指定要在此movieclip中播放的第一帧，或在`mode=MovieClip.SINGLE_FRAME`为单帧时显示的唯一帧。
