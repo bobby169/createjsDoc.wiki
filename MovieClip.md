@@ -34,6 +34,7 @@ function MovieClip(props) {
   this.timeline = new createjs.Timeline(props);
 ```
 
+#### 示例代码
 ```javascript
 var stage = new createjs.Stage("canvas");
 createjs.Ticker.addEventListener("tick", stage);
