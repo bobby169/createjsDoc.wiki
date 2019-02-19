@@ -28,3 +28,11 @@ mc.gotoAndPlay("start");
 ```
 It is recommended to use `tween.to()` to animate and set properties (use no duration to have it set immediately), and the `tween.wait()` method to create delays between animations. Note that using the `tween.set()` method to affect properties 可能无法提供所需的结果.
 
+## MovieClip.INDEPENDENT = "independent";
+movieclip将独立于其父级前进，即使父级已暂停。
+
+## MovieClip.SINGLE_FRAME = "single";
+movieclip将只显示一个帧（由startposition属性确定）。
+
+## MovieClip.SYNCHED = "synched";
+movieclip只有在其父级前进时才会前进，并且将与父级movieclip的位置同步。
