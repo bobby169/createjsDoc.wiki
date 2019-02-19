@@ -39,3 +39,6 @@ movieclip只有在其父级前进时才会前进，并且将与父级movieclip�
 
 ## startPosition
 指定要在此movieclip中播放的第一帧，或在`mode=MovieClip.SINGLE_FRAME`为单帧时显示的唯一帧。
+
+## frameBounds:Array
+An array of bounds for each frame in the MovieClip. 这主要是用工具输出的。
