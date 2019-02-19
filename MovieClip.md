@@ -3,6 +3,37 @@ movieclip类将TweenJS Timeline与EaselJS Container关联起来。它允许您�
 
 目前，movieclip只有在tick based（而不是基于time based）的情况下才能正常工作，尽管已经做出了一些让步来支持未来基于时间的时间表。
 
+#### 初始化部份源码
+```javascript
+function MovieClip(props) {
+  this.Container_constructor();
+  !MovieClip.inited&&MovieClip.init(); // static init
+
+  var mode, startPosition, loop, labels;
+
+  // handle old params (mode, startPosition, loop, labels):
+  // TODO: deprecated param handling:
+  if (props instanceof String || arguments.length > 1) {
+    mode = props;
+    startPosition = arguments[1];
+    loop = arguments[2];
+    labels = arguments[3];
+    if (loop == null) { loop = -1; }
+    props = null;
+  } else if (props) {
+    mode = props.mode;
+    startPosition = props.startPosition;
+    loop = props.loop;
+    labels = props.labels;
+  }
+  if (!props) { props = {labels:labels}; }
+  this.mode = mode||MovieClip.INDEPENDENT;
+  this.startPosition = startPosition||0;
+  this.loop = loop === true ? -1 : (loop || 0);
+  this.paused = props.paused||false;
+  this.timeline = new createjs.Timeline(props);
+```
+
 ```javascript
 var stage = new createjs.Stage("canvas");
 createjs.Ticker.addEventListener("tick", stage);
@@ -28,7 +59,7 @@ mc.gotoAndPlay("start");
 ```
 It is recommended to use `tween.to()` to animate and set properties (use no duration to have it set immediately), and the `tween.wait()` method to create delays between animations. Note that using the `tween.set()` method to affect properties 可能无法提供所需的结果.
 
-## MovieClip.INDEPENDENT = "independent";
+## MovieClip.INDEPENDENT = "independent"; 默认方式
 movieclip将独立于其父级前进，即使父级已暂停。
 
 ## MovieClip.SINGLE_FRAME = "single";
