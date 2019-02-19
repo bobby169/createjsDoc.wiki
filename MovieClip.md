@@ -31,6 +31,7 @@ function MovieClip(props) {
   this.startPosition = startPosition||0;
   this.loop = loop === true ? -1 : (loop || 0);
   this.paused = props.paused||false;
+  props.useTicks = props.paused = true;
   this.timeline = new createjs.Timeline(props);
 ```
 
