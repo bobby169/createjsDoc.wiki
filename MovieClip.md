@@ -74,3 +74,6 @@ movieclip只有在其父级前进时才会前进，并且将与父级movieclip�
 
 ## frameBounds:Array
 An array of bounds for each frame in the MovieClip. 这主要是用工具输出的。
+
+## advance(time)
+推进播放头前进，每次tick的时候自动进行
