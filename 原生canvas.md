@@ -25,6 +25,27 @@ ctx.putImageData(imgData,50,60);  // 将上述创建的ImageData对象放到画�
 ctx.putImageData( imgData, x, y, clip_X, clip_Y, clip_Width, clip_Height);
 clip_X,clip_Y分别表示相对于ImageData对象的裁剪起始点坐标，clip_Width, clip_Height表示要裁剪的矩形区域宽高。
 
+## ctx.getImageData(x,y,width,height)
+- x:开始复制的左上角位置的 x 坐标
+- y:开始复制的左上角位置的 y 坐标
+- width:将要复制的矩形区域的宽度
+- height:将要复制的矩形区域的高度
+getImageData() 方法返回 ImageData 对象，该对象拷贝了画布指定矩形的像素数据。
+
+```javascript
+let c=document.getElementById("myCanvas");
+let ctx=c.getContext("2d");
+ctx.fillStyle="green";
+ctx.fillRect(10,10,50,50);
+
+let imgData = ctx.getImageData(30,30,50,50);
+let red = imgData.data[0];
+let green = imgData.data[1];
+let blue = imgData.data[2];
+let alpha = imgData.data[3];
+console.info(red + " " + green + " " + blue + " " + alpha);
+```
+
 ## ctx.drawImage(image,sx,sy,sWidth,sHeight,dx,dy,dWidth,dHeight)
 - image:image或canvas对象
 - sx,sy: 源对象的x,y坐标
