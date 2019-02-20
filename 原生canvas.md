@@ -8,3 +8,15 @@
 ImageData你可以理解为“含像素数据的图形对象”，“像素数据”指的是该图形对象上的每一个有序的像素的数据，每个像素都有它对应的颜色数据（RGBA值）。
 
 我们可以通过 createImageData(width,height) 方法来创建一个ImageData对象，然后通过 putImageData(imgData,x,y) 方法把ImageData对象放到画布上：
+```javascript
+let c = document.getElementById("myCanvas");
+let ctx = c.getContext("2d");
+let imgData = ctx.createImageData(200,100); // 创建一个宽为200，高为100的ImageData对象
+for (let i=0;i<imgData.data.length;i+=4) {  // 遍历ImageData对象的每一个像素点，并给它们上色
+    imgData.data[i+0]=255;
+    imgData.data[i+1]=100;
+    imgData.data[i+2]=0;
+    imgData.data[i+3]=255;
+}
+ctx.putImageData(imgData,50,60);  // 将上述创建的ImageData对象放到画布坐标（50,60）的位置
+```
