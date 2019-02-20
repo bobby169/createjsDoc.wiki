@@ -74,8 +74,10 @@ ctx.fillRect(50,20,100,50)
 - mtx.tx:水平移动绘图
 - mtx.ty:垂直移动绘图
 
+将当前转换重置为单位矩阵。然后运行 transform()
 setTransform() 方法把当前的变换矩阵**重置**为单位矩阵，然后以相同的参数运行 transform()。
 
 ## ctx.transform(mtx.a, mtx.b, mtx.c, mtx.d, mtx.tx, mtx.ty)
+替换绘图的当前转换矩阵
 transform会在前面的变换基础上进行变换，而setTransform会重置。这是两者区别。
 
