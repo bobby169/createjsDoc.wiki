@@ -25,7 +25,7 @@ Container.prototype.hitTest = function(x, y) {
 ```javascript
 p._testHit = function(ctx) {
   try {
-    var hit = ctx.getImageData(0, 0, 1, 1).data[3] > 1;
+    var hit = ctx.getImageData(0, 0, 1, 1).data[3] > 1; // 判断图像坐标0,0位置1像素大小的透明度是否大于1
   } catch (e) {
     if (!DisplayObject.suppressCrossDomainErrors) {
       throw "An error has occurred. This is most likely due to security restrictions on reading canvas pixel data with local or cross-domain images.";
