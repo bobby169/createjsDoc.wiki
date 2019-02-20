@@ -65,6 +65,14 @@ let ctx = c.getContext("2d")
 ctx.rotate(20*Math.PI/180)
 ctx.fillRect(50,20,100,50)
 ```
+## ctx.scale(scalewidth,scaleheight)
+```javascript
+let c=document.getElementById("myCanvas");
+let ctx = c.getContext("2d")
+ctx.strokeRect(5,5,25,15)
+ctx.scale(2,2)
+ctx.strokeRect(5,5,25,15)
+```
 
 ## ctx.setTransform(mtx.a, mtx.b, mtx.c, mtx.d, mtx.tx, mtx.ty);
 - mtx.a:水平旋转绘图
