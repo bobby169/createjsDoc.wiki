@@ -24,3 +24,10 @@ ctx.putImageData(imgData,50,60);  // 将上述创建的ImageData对象放到画�
 其实 putImageData() 方法还有四个可选参数，可以用来裁剪ImageData对象上的指定区域。其全部参数为：
 ctx.putImageData( imgData, x, y, clip_X, clip_Y, clip_Width, clip_Height);
 clip_X,clip_Y分别表示相对于ImageData对象的裁剪起始点坐标，clip_Width, clip_Height表示要裁剪的矩形区域宽高。
+
+## ctx.drawImage(image,sx,sy,sWidth,sHeight,dx,dy,dWidth,dHeight)
+- image:image或canvas对象
+- sx,sy: 源对象的x,y坐标
+- sWidth,sHeight 源对象的宽高 可选
+- dx,dy: 画布上的x,y坐标
+- dWidth,dHeight 在画布上绘制的宽高 可选
