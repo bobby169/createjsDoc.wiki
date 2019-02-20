@@ -89,3 +89,9 @@ setTransform() 方法把当前的变换矩阵**重置**为单位矩阵，然后�
 替换绘图的当前转换矩阵
 transform会在前面的变换基础上进行变换，而setTransform会重置。这是两者区别。
 
+```javascript
+let mtx = new createjs.Matrix2D();
+if (mtx) { ctx.save(); ctx.transform(mtx.a, mtx.b, mtx.c, mtx.d, mtx.tx, mtx.ty); }
+ctx.fill();
+if (mtx) { ctx.restore(); }
+```
