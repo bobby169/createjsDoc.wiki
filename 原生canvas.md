@@ -52,3 +52,17 @@ console.info(red + " " + green + " " + blue + " " + alpha);
 - sWidth,sHeight 源对象的宽高 可选
 - dx,dy: 画布上的x,y坐标
 - dWidth,dHeight 在画布上绘制的宽高 可选
+
+## ctx.setTransform(mtx.a, mtx.b, mtx.c, mtx.d, mtx.tx, mtx.ty);
+- mtx.a:水平旋转绘图
+- mtx.b:水平倾斜绘图
+- mtx.c:垂直倾斜绘图
+- mtx.d:垂直缩放绘图
+- mtx.tx:水平移动绘图
+- mtx.ty:垂直移动绘图
+
+setTransform() 方法把当前的变换矩阵**重置**为单位矩阵，然后以相同的参数运行 transform()。
+
+## ctx.transform(mtx.a, mtx.b, mtx.c, mtx.d, mtx.tx, mtx.ty)
+transform会在前面的变换基础上进行变换，而setTransform会重置。这是两者区别。
+
