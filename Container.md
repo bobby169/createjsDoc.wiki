@@ -45,3 +45,8 @@ wall.cache(0, 0, 190, 640);
 wallImg = wall.cacheCanvas;
 wallHitArea = wall.hitArea;
 ```
+
+## hitTest ( x  y ) 
+Inherited from `DisplayObject` but overwritten in hitTest:450
+
+测试display object是否与指定的局部点local point相交（即在指定位置绘制alpha>0的像素）。这将忽略显示对象的alpha、shadow和compositeoperation，以及包括regx/y在内的所有转换属性。
