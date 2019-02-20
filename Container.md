@@ -10,11 +10,28 @@ Container中有一个`this.children = []`的数组，Container的作用就是向
 
 这个方法同时解释了`hitarea`和`mask`。
 
+## hitTest ( x  y ) 
+Inherited from `DisplayObject` but overwritten in hitTest:450
+
+测试display object是否与指定的局部点local point相交（即在指定位置绘制alpha>0的像素）。这将忽略显示对象的alpha、shadow和compositeoperation，以及包括regx/y在内的所有转换属性。
 #### [Container.protype.hitTest源码](https://www.createjs.com/docs/easeljs/files/easeljs_display_Container.js.html#l37)
 ```javascript
 Container.prototype.hitTest = function(x, y) {
   // TODO: optimize to use the fast cache check where possible.
   return (this.getObjectUnderPoint(x, y) != null);
+};
+```
+而DisplayObject.prototype.hitTest为
+```javascript
+p._testHit = function(ctx) {
+  try {
+    var hit = ctx.getImageData(0, 0, 1, 1).data[3] > 1;
+  } catch (e) {
+    if (!DisplayObject.suppressCrossDomainErrors) {
+      throw "An error has occurred. This is most likely due to security restrictions on reading canvas pixel data with local or cross-domain images.";
+    }
+  }
+  return hit;
 };
 ```
 
@@ -45,8 +62,3 @@ wall.cache(0, 0, 190, 640);
 wallImg = wall.cacheCanvas;
 wallHitArea = wall.hitArea;
 ```
-
-## hitTest ( x  y ) 
-Inherited from `DisplayObject` but overwritten in hitTest:450
-
-测试display object是否与指定的局部点local point相交（即在指定位置绘制alpha>0的像素）。这将忽略显示对象的alpha、shadow和compositeoperation，以及包括regx/y在内的所有转换属性。
