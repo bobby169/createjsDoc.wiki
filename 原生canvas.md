@@ -56,6 +56,16 @@ console.info(red + " " + green + " " + blue + " " + alpha);
 ## ctx.translate(x,y)
 在位置 (10,10) 处绘制一个矩形，将新的 (0,0) 位置设置为 (70,70)。再次绘制新的矩形（请注意现在矩形从位置 (80,80) 开始绘制）：
 
+## ctx.rotate(angle)
+旋转角度，以弧度计
+```javascript
+// 将矩形旋转 20 度
+let c = document.getElementById("myCanvas")
+let ctx = c.getContext("2d")
+ctx.rotate(20*Math.PI/180)
+ctx.fillRect(50,20,100,50)
+```
+
 ## ctx.setTransform(mtx.a, mtx.b, mtx.c, mtx.d, mtx.tx, mtx.ty);
 - mtx.a:水平旋转绘图
 - mtx.b:水平倾斜绘图
