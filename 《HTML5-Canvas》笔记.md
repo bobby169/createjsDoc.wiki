@@ -299,5 +299,31 @@ let isPointInPath2 = context.isPointInPath(10,10)
 console.log('isPointInPath1=' + isPointInPath1) // true
 console.log('isPointInPath2=' + isPointInPath2) // false
 context.closePath()
+```
 
+## 图像操作
+
+```javascript
+function render () {
+  ctx.fillStyle = "rgba(0, 0, 0, 1)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  //白色进度条
+  ctx.fillStyle = "#FFFFFF";
+  //居中canvas.width/2,canvas.height/2
+  ctx.fillRect(canvas.width / 2 - 150, canvas.height / 2 + 20, 300 / this.totalAssets * this.assetsLoaded, 30);
+
+  ctx.drawImage(this.oLoaderImgData.img, canvas.width / 2 - this.oLoaderImgData.img.width / 2, canvas.height / 2 - this.oLoaderImgData.img.height / 2);
+
+  this.spinnerRot += 3 * delta;
+  //要执行变换，执行ctx.save方法
+  ctx.save();
+  //旋转圈x,y坐标
+  //将画布圆点平移到圆的中心点
+  ctx.translate(canvas.width / 2 - 33, canvas.height / 2 - 20);
+  //旋转圈
+  ctx.rotate(this.spinnerRot);
+  ctx.drawImage(this.oLoadSpinnerImgData.img, -this.oLoadSpinnerImgData.img.width / 2, -this.oLoadSpinnerImgData.img.height / 2);
+
+  ctx.restore();
+}
 ```
