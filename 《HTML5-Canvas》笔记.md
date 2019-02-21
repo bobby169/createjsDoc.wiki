@@ -104,6 +104,9 @@ function drawScreen() {
 - globalAlpha: (0.0完全透明 ~ 1.0完成不透明)，此属性必须在图形绘制之前设置。
 - globalCompositeOperation
 
+# 简单的画布变换
+**画布变换**是指用数学方法调整所绘形状的物理属性。所有变换都依赖于后台的数学矩阵运算。
+
 ## 二、清除了画布
 1、context.clearRect();
 2、简单填充
