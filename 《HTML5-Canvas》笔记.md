@@ -322,6 +322,7 @@ function render () {
   ctx.translate(canvas.width / 2 - 33, canvas.height / 2 - 20);
   //旋转圈
   ctx.rotate(this.spinnerRot);
+  ctx.scale(0.5, 0.5);
   ctx.drawImage(this.oLoadSpinnerImgData.img, -this.oLoadSpinnerImgData.img.width / 2, -this.oLoadSpinnerImgData.img.height / 2);
 
   ctx.restore();
