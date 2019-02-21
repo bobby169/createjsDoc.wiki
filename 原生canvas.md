@@ -106,8 +106,7 @@ if (mtx) { ctx.restore(); }
 在画布上定位图像，并规定图像的宽度和高度
 
 ## context.drawImage(img,sx,sy,swidth,sheight,x,y,width,height);
-剪切图像，并在画布上定位被剪切的部分## drawImage(img,**sx,sy,swidth,sheight**,x,y,width,height);
-
+剪切图像，并在画布上定位被剪切的部分。drawImage(img,**sx,sy,swidth,sheight**,x,y,width,height)加粗为裁切参数。
 
 - img:规定要使用的图像、画布或视频。
 - sx:可选。开始剪切的 x 坐标位置。
