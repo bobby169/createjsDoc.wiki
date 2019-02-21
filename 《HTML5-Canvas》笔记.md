@@ -29,6 +29,32 @@
 #### 设置路径的开始和结束
 调用beginPath()开始一个路径，closePath()结束一个路径。连接路径内的两个点的路径称为子路径。如果终点与起点相连，子路径即成为封闭的路径。
 
+```javascript
+function drawScreen() {
+  //background
+  context.fillStyle = "#ffffaa";
+  context.fillRect(0, 0, 500, 300);
+
+  //text
+  context.fillStyle    = "#000000";
+  context.font         = "20px Sans-Serif";
+  context.textBaseline = "top";
+  context.fillText  ("Hello World!", 195, 80 );
+
+  //image
+  var helloWorldImage = new Image();
+
+  helloWorldImage.onload = function () {
+    context.drawImage(helloWorldImage, 155, 110);
+  }
+  helloWorldImage.src = "helloworld.gif";
+  
+  //box
+  context.strokeStyle = "#000000"; 
+  context.strokeRect(5,  5, 490, 290);
+}
+```
+
 ## 二、清除了画布
 1、context.clearRect();
 2、简单填充
