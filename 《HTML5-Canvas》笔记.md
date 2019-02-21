@@ -107,6 +107,31 @@ function drawScreen() {
 # 简单的画布变换
 **画布变换**是指用数学方法调整所绘形状的物理属性。所有变换都依赖于后台的数学矩阵运算。
 
+```javascript
+function drawScreen() {
+    //画布应用setTransform()函数后对形状起作用。
+    context.setTransform(1,0,0,1,0,0);
+    var angleInRadians =45 * Math.PI / 180;
+    context.rotate(angleInRadians);
+
+    //下面的代码不能放到上面，不然没效果
+    context.fillStyle = "red"; //need list of available colors
+    context.fillRect(100,100 , 50, 50);
+}
+```
+上面的context.setTransform(1,0,0,1,0,0)是将Canvas变换设置为identity(或“reset”)矩阵
+
+看一下createjs.Matrix2D中的identity()函数
+
+```javascript
+p.identity = function() {
+    this.a = this.d = 1;
+    this.b = this.c = this.tx = this.ty = 0;
+    return this;
+};
+
+```
+
 ## 二、清除了画布
 1、context.clearRect();
 2、简单填充
