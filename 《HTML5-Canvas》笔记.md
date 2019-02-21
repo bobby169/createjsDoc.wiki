@@ -55,6 +55,50 @@ function drawScreen() {
 }
 ```
 
+## Canvas裁切区域
+使用Canvas裁切区域可以限制路径及其子路径的绘制区域。首先，通过rect()函数定义一个矩形设置为裁切区域。现在，无论在当前环境绘制什么内容，它只显示裁切区域以内的部份。这也可以理解成是绘图操作的一种蒙版。
+```javascript
+function drawScreen() {
+    //draw a big box on the screen
+    context.fillStyle = "black"; //need list of available colors
+    context.fillRect(10, 10, 200, 200);
+
+    //开始保存context上下文
+    context.save();
+    context.beginPath();
+
+    //裁切一个50X50的区域，只有这个区域的才显示
+    // //clip the canvas to a 50x50 square starting at 0,0
+    context.rect(0, 0, 50, 50);
+    context.clip();
+
+    // //red circle
+    //在上面50X50的区域显示圆环，所以只显示了一部份
+    context.beginPath();
+    context.strokeStyle = "red"; //need list of available colors
+    context.lineWidth=5;
+    context.arc(100, 100, 100, (Math.PI/180)*0, (Math.PI/180)*360, false); // full circle
+    context.stroke();
+    context.closePath();
+
+    //想再次裁剪画布，就要用context.restore()，从堆栈里弹出context
+    context.restore();
+    //reclip to the entire canvas
+    context.beginPath();
+    //重新裁剪一个500X500的区域，只显示这个区域的内容
+    context.rect(0, 0, 500, 500);
+    context.clip();
+
+    // //draw a blue line that is not clipped
+    context.beginPath();
+    context.strokeStyle = "blue"; //need list of available colors
+    context.lineWidth=5;
+    context.arc(100, 100, 50, (Math.PI/180)*0, (Math.PI/180)*360, false); // full circle
+    context.stroke();
+    context.closePath();
+}
+```
+
 ## 二、清除了画布
 1、context.clearRect();
 2、简单填充
