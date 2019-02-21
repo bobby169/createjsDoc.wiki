@@ -241,18 +241,48 @@ function drawScreen() {
 }
 ```
 
-## 二、清除了画布
-1、context.clearRect();
-2、简单填充
+## 清除了画布的三种方法
+1. context.clearRect(x,y,width,height); // 可以指定起始点x,y位置以及宽，高来清除画布
+2. 简单填充
 使用一个新的背景色简单填充整个画布，这样就可以清除当前内容，如：
+```javascript
 context.fillSyle = "000000";
 context.fillRect(0,0,canvas.width,canvas.height);
-
-3、重置画布宽高，当前画布内容会移除
+```
+3. 重置画布宽高，当前画布内容会移除
+```javascript
 var w = canvas.width;
 var h = canvas.height;
 canvas.width = w;
 canvas.height = h;
+```
+不断清除画布做下落动画
+```javascript
+var yOffset=0;
+
+function drawScreen(){
+    context.clearRect(0,0,theCanvas.width,theCanvas.height);
+
+    var currentPath=context.beginPath();
+    context.strokeStyle = "red"; //need list of available colors
+    context.lineWidth=5;
+    context.moveTo(0, 0+yOffset);
+    context.lineTo(50, 0+yOffset);
+    context.lineTo(50,50+yOffset);
+    context.stroke();
+    context.closePath();
+
+    yOffset+=1;
+}
+
+
+function gameLoop() {
+    window.setTimeout(gameLoop, 20);
+    drawScreen()
+}
+
+gameLoop();
+```
 
 ## 三、检查一个点是否在当前路径
 使用isPointInPath()，可以方便的检测一个点是否在当前路径中,好像有兼容性问题
