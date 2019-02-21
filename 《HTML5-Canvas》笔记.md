@@ -99,6 +99,11 @@ function drawScreen() {
 }
 ```
 
+## 在画布上合成
+合成是指如何精细控制画布上对象的透明度和分层效果。有两个属性可以控制Canvas合成操作：
+- globalAlpha: (0.0完全透明 ~ 1.0完成不透明)，此属性必须在图形绘制之前设置。
+- globalCompositeOperation
+
 ## 二、清除了画布
 1、context.clearRect();
 2、简单填充
