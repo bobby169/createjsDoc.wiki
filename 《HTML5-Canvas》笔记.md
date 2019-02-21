@@ -284,5 +284,20 @@ function gameLoop() {
 gameLoop();
 ```
 
-## 三、检查一个点是否在当前路径
-使用isPointInPath()，可以方便的检测一个点是否在当前路径中,好像有兼容性问题
+## 检查一个点是否在当前路径
+使用isPointInPath()，可以方便的检测一个点是否在当前路径中
+```javascript
+context.strokeStyle = 'red'
+context.lineWidth = 5
+context.moveTo(0,0)
+context.lineTo(50,0)
+context.lineTo(50,50)
+context.stroke()
+
+let isPointInPath1 = context.isPointInPath(0,0)
+let isPointInPath2 = context.isPointInPath(10,10)
+console.log('isPointInPath1=' + isPointInPath1) // true
+console.log('isPointInPath2=' + isPointInPath2) // false
+context.closePath()
+
+```
