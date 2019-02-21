@@ -129,7 +129,80 @@ p.identity = function() {
     this.b = this.c = this.tx = this.ty = 0;
     return this;
 };
+```
 
+围绕中心点旋转
+```javascript
+function drawScreen() {
+    //draw black square
+    context.fillStyle = "black";
+    context.fillRect(20,20 , 25, 25);
+
+    //now draw a red square
+    context.setTransform(1,0,0,1,0,0);
+    var angleInRadians =45 * Math.PI / 180;
+    var x=100;
+    var y=100;
+    var width=50;
+    var height=50;
+    //将画布圆点平移到红色正方形中心点，旋转才绕自己中心转
+    //新建平移点
+    context.translate(x+.5*width, y+.5*height);
+    context.rotate(angleInRadians);
+    context.fillStyle = "red";
+    //基于平移点绘制
+    context.fillRect(-.5*width,-.5*height , width, height);
+}
+```
+
+旋转多个正方形
+```javascript
+function drawScreen() {
+    //now draw a red square
+    context.setTransform(1,0,0,1,0,0)
+    var angleInRadians =45 * Math.PI / 180;
+    var x=50;
+    var y=100;
+    var width=40;
+    var height=40;
+    context.translate(x+.5*width, y+.5*height)
+    context.rotate(angleInRadians);
+    context.fillStyle = "red";
+    context.fillRect(-.5*width,-.5*height , width, height);
+
+    context.setTransform(1,0,0,1,0,0)
+    var angleInRadians =75 * Math.PI / 180;
+    var x=100;
+    var y=100;
+    var width=40;
+    var height=40;
+    context.translate(x+.5*width, y+.5*height)
+    context.rotate(angleInRadians);
+    context.fillStyle = "red";
+    context.fillRect(-.5*width,-.5*height , width, height);
+
+    context.setTransform(1,0,0,1,0,0)
+    var angleInRadians =90 * Math.PI / 180;
+    var x=150;
+    var y=100;
+    var width=40;
+    var height=40;
+    context.translate(x+.5*width, y+.5*height)
+    context.rotate(angleInRadians);
+    context.fillStyle = "red";
+    context.fillRect(-.5*width,-.5*height , width, height);
+
+    context.setTransform(1,0,0,1,0,0)
+    var angleInRadians =120 * Math.PI / 180;
+    var x=200;
+    var y=100;
+    var width=40;
+    var height=40;
+    context.translate(x+.5*width, y+.5*height)
+    context.rotate(angleInRadians);
+    context.fillStyle = "red";
+    context.fillRect(-.5*width,-.5*height , width, height);
+}
 ```
 
 ## 二、清除了画布
