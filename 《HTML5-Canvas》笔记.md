@@ -205,6 +205,42 @@ function drawScreen() {
 }
 ```
 
+## 缩放变换
+```javascript
+function drawScreen() {
+    //now draw a red square
+    context.setTransform(1,0,0,1,0,0);
+    var x=100;
+    var y=100;
+    var width=50;
+    var height=50;
+    //缩放操作也要平移原点，从中心点缩放
+    context.translate(x+.5*width, y+.5*height);
+
+    context.scale(2,2);
+
+    context.fillStyle = "red";
+    context.fillRect(-.5*width,-.5*height , width, height);
+}
+```
+
+缩放和旋转组合
+```javascript
+function drawScreen() {
+    context.setTransform(1,0,0,1,0,0);
+    var angleInRadians =45 * Math.PI / 180;
+    var x=100;
+    var y=100;
+    var width=50;
+    var height=50;
+    context.translate(x+.5*width, y+.5*height);
+    context.scale(2,2);
+    context.rotate(angleInRadians);
+    context.fillStyle = "red";
+    context.fillRect(-.5*width,-.5*height , width, height);
+}
+```
+
 ## 二、清除了画布
 1、context.clearRect();
 2、简单填充
