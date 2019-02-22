@@ -133,7 +133,7 @@ p.updateContext = function(ctx) {
         ctx.transform(mtx.a,  mtx.b, mtx.c, mtx.d, mtx.tx, mtx.ty);
     }
 
-    this.getMatrix(mtx);
+    this.getMatrix(mtx); // getMatrix(mtx) 方法非常重要
     var tx = mtx.tx, ty = mtx.ty;
     if (DisplayObject._snapToPixelEnabled && o.snapToPixel) {
         tx = tx + (tx < 0 ? -0.5 : 0.5) | 0;
@@ -154,6 +154,12 @@ p._tick = function(evtObj) {
         evtObj.propagationStopped = evtObj.immediatePropagationStopped = false;
         this.dispatchEvent(evtObj);
     }
+};
+
+p.getMatrix = function(matrix) {
+  var o = this, mtx = matrix&&matrix.identity() || new createjs.Matrix2D();
+  // mtx.appendTransform方法中的参数是createjs自定义的属性，如o.rotation在canvas是没有的，而通过把自定义的rotation通过mtx.appendTransform方法转换成一个矩阵对象，在DisplayObject的updateContext方法中，用ctx.transform(mtx.a,  mtx.b, mtx.c, mtx.d, mtx.tx, mtx.ty)来对DisplayObject进行矩阵变换
+  return o.transformMatrix ?  mtx.copy(o.transformMatrix) : mtx.appendTransform(o.x, o.y, o.scaleX, o.scaleY, o.rotation, o.skewX, o.skewY, o.regX, o.regY);
 };
 ```
 
