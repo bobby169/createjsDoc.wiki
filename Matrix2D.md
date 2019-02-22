@@ -42,3 +42,34 @@ function demo1 () {
   box2.transformMatrix = box.getMatrix()
 }
 ```
+
+## prependTransform(x, y, scaleX, scaleY, rotation, skewX, skewY, regX, regY)
+从指定的显示对象转换属性生成矩阵属性，并将其前置到此矩阵。非常有用
+
+```javascript
+function demo2 () {
+  let con1 = new createjs.Container()
+  con1.set({ x: 100, y: 100, rotation: 30 })
+  let box = game.make.box(100, 100, 'red', {
+    x: 100,
+    y: 100,
+    rotation: 30
+  })
+  con1.addChild(box)
+  game.stage.addChild(con1)
+
+  let resMtx = new createjs.Matrix2D()
+
+  // 一次性把box的所有父级变换计算出来
+  do {
+    // prepend each parent's transformation in turn:
+    resMtx.prependTransform(box.x, box.y, box.scaleX, box.scaleY, box.rotation, box.skewX, box.skewY, box.regX, box.regY)
+  } while ((box = box.parent))
+  console.info(resMtx)
+
+  let box2 = game.make.box(50, 50, 'blue')
+  game.stage.addChild(box2)
+  // 现在box2整体rotation = 60, 位移是x = 200, y = 200
+  box2.transformMatrix = resMtx
+}
+```
