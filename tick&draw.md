@@ -15,9 +15,12 @@ Stage源码分析
 ```javascript
 p.update = function(props) {
     if (!this.canvas) { return; }
+
+    // 执行tick方法
     if (this.tickOnUpdate) { this.tick(props); }
     if (this.dispatchEvent("drawstart", false, true) === false) { return; }
     createjs.DisplayObject._snapToPixelEnabled = this.snapToPixelEnabled;
+    
     var r = this.drawRect, ctx = this.canvas.getContext("2d");
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     if (this.autoClear) {
@@ -30,7 +33,9 @@ p.update = function(props) {
         ctx.rect(r.x, r.y, r.width, r.height);
         ctx.clip();
     }
+    // 本身没有updateContext方法，执行父类Container的父类DisplayObject的updateContext方法
     this.updateContext(ctx);
+    // 执行父类Container的draw方法
     this.draw(ctx, false);
     ctx.restore();
     this.dispatchEvent("drawend");
@@ -46,5 +51,41 @@ p.tick = function(props) {
   }
   this._tick(evtObj);
   this.dispatchEvent("tickend");
+};
+```
+
+## Container
+
+```javascript
+p.draw = function(ctx, ignoreCache) {
+    if (this.DisplayObject_draw(ctx, ignoreCache)) { return true; }
+
+    // this ensures we don't have issues with display list changes that occur during a draw:
+    var list = this.children.slice(); // 复制this.children数组
+    // 这里为什么只循环Container中的一层子元素，因为整个Stage就是多个Container互相包裹而成，就是Stage->Container->Container->Shape等
+    for (var i=0,l=list.length; i<l; i++) {
+        var child = list[i];
+        if (!child.isVisible()) { continue; }
+
+        // draw the child:
+        ctx.save();
+      
+        child.updateContext(ctx);
+        // 遍历子元素，调用子元素的draw方法，子元素如果是Shape或Bitmap，则调用它们自身的draw方法
+        child.draw(ctx);
+        ctx.restore();
+    }
+    return true;
+};
+
+// evtObj事件对象在所有的tick事件中都会触发，evtObj对象在dispatchers中重复使用，以减少构造和垃圾回收的花费。
+p._tick = function(evtObj) {
+    if (this.tickChildren) {
+        for (var i=this.children.length-1; i>=0; i--) {
+            var child = this.children[i];
+            if (child.tickEnabled && child._tick) { child._tick(evtObj); }
+        }
+    }
+    this.DisplayObject__tick(evtObj);
 };
 ```
