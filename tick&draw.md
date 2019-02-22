@@ -101,7 +101,7 @@ p._tick = function(evtObj) {
 ```
 
 ## DisplayObject
-
+DisplayObject是不应直接构造的抽象类。而是构造子类，如Container、Bitmap和Shape。DisplayObject是easeljs库中所有显示类的基类。它定义所有显示对象之间共享的核心属性和方法，例如转换属性（x、y、scalex、scaley等）、缓存和鼠标处理程序。
 ```javascript
 // 将显示对象绘制到指定的上下文中，忽略其可见visible、alpha、阴影shadow和转换transform。
 // 如果draw方法调用返回true，（对于重写功能很有用）
