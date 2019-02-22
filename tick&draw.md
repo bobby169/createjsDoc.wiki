@@ -95,6 +95,56 @@ p._tick = function(evtObj) {
             if (child.tickEnabled && child._tick) { child._tick(evtObj); }
         }
     }
+    // 调用DisplayObject的_tick方法
     this.DisplayObject__tick(evtObj);
+};
+```
+
+## DisplayObject
+
+```javascript
+p.draw = function(ctx, ignoreCache) {
+    var cache = this.bitmapCache;
+    if(cache && !ignoreCache) {
+        return cache.draw(ctx);
+    }
+    return false;
+};
+
+p.updateContext = function(ctx) {
+    var o=this, mask=o.mask, mtx= o._props.matrix;
+
+    if (mask && mask.graphics && !mask.graphics.isEmpty()) {
+        mask.getMatrix(mtx);
+        ctx.transform(mtx.a,  mtx.b, mtx.c, mtx.d, mtx.tx, mtx.ty);
+
+        mask.graphics.drawAsPath(ctx);
+        ctx.clip();
+
+        mtx.invert();
+        ctx.transform(mtx.a,  mtx.b, mtx.c, mtx.d, mtx.tx, mtx.ty);
+    }
+
+    this.getMatrix(mtx);
+    var tx = mtx.tx, ty = mtx.ty;
+    if (DisplayObject._snapToPixelEnabled && o.snapToPixel) {
+        tx = tx + (tx < 0 ? -0.5 : 0.5) | 0;
+        ty = ty + (ty < 0 ? -0.5 : 0.5) | 0;
+    }
+    ctx.transform(mtx.a,  mtx.b, mtx.c, mtx.d, tx, ty);
+    ctx.globalAlpha *= o.alpha;
+    if (o.compositeOperation) { ctx.globalCompositeOperation = o.compositeOperation; }
+    if (o.shadow) { this._applyShadow(ctx, o.shadow); }
+};
+
+p._tick = function(evtObj) {
+    // because tick can be really performance sensitive, check for listeners before calling dispatchEvent.
+    var ls = this._listeners;
+    if (ls && ls["tick"]) {
+        // reset & reuse the event object to avoid construction / GC costs:
+        evtObj.target = null;
+        evtObj.propagationStopped = evtObj.immediatePropagationStopped = false;
+        this.dispatchEvent(evtObj);
+    }
 };
 ```
