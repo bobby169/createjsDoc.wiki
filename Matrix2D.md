@@ -74,6 +74,9 @@ function demo2 () {
 }
 ```
 
+## invert()
+反转矩阵，使其执行相反的转换
+
 ## rotate(angle)
 对矩阵应用顺时针旋转转换。 比较少用
 
