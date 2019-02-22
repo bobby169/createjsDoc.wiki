@@ -1,6 +1,6 @@
 ## [《HTML5 Canvas 2nd Edition 》](https://resources.oreilly.com/examples/0636920026266/)
 
-## 一、Canvas状态
+## Canvas状态
 
 在Canvas环境中绘制时，可以利用所谓的绘制堆栈状态。每个状态随时存储Canvas上下文数据。下面是存储在状态堆栈的数据列表。
 - 变换矩阵信息。如旋转或平移，使用context.rotate()和context.setTransform()
@@ -329,3 +329,49 @@ function render () {
 }
 ```
 请记住，画布是一个单一即时模式绘图界面，因此，任何变换都会应用到整个画布。例如，绘制两个对象，首先绘制一个灰色背景矩形，然后将拼图中的当前拼板复制到想到的位置上。这是两个分离的对象。但是，当它们出现在画布上时，它们都是绘制在界面上简单的像素集合。与Flash或其他平台允许多个素材或者电影剪辑占用物理空间不同，Canvas上只有一种对象：环境。
+
+## Canvas的栈
+Canvas的状态可以保存在栈中，也可以从栈中读取Canvas的状态。这一点对于游戏对象应用形状变换以及画画效果是非常重要的。因为用户希望形状变换仅作用于当前的游戏对象，而不是整个画布。在游戏中使用Canvas栈的基本步骤如下：
+1. 将当前对象保存在栈中
+2. 进行变换并绘制游戏对象
+3. 从栈中取出已保存的画布
+
+```javascript
+function drawScreen() {
+    // draw background and text 
+    context.fillStyle = '#000000';
+    context.fillRect(0, 0, 200, 200);
+    context.fillStyle    = '#ffffff';
+    context.font         = '20px sans-serif';
+    context.textBaseline = 'top';
+    context.fillText  ("Player Ship - rotate", 0, 180);
+
+    //transformation
+    var angleInRadians = rotation * Math.PI / 180;
+    context.save(); //save current state in stack 
+    context.setTransform(1,0,0,1,0,0); // reset to identity
+
+    //translate the canvas origin to the center of the player
+    context.translate(x,y);
+    context.rotate(angleInRadians);
+
+    //drawShip
+    context.strokeStyle = '#ffffff';
+    context.beginPath();
+    context.moveTo(10,0); 
+    context.lineTo(19,19);
+    context.lineTo(10,9);
+    context.moveTo(9,9); 
+    context.lineTo(0,19);
+    context.lineTo(9,0);
+
+    context.stroke();
+    context.closePath();
+
+    //restore context
+    context.restore(); //pop old state on to screen
+
+    //add to rotation
+    rotation++;
+}
+```
