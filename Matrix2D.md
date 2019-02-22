@@ -94,3 +94,56 @@ p._cacheDraw = function (gl, target, filters, manager) {
     mtx.translate(-manager.offX/manager.scale*target.scaleX, -manager.offY/manager.scale*target.scaleY);
 }
 ```
+
+## identity()
+重置变换矩阵，即应用空转换，等于context.setTransfrom(1,0,0,1,0,0)
+```javascript
+p.identity = function() {
+    this.a = this.d = 1;
+    this.b = this.c = this.tx = this.ty = 0;
+    return this;
+};
+```
+
+## isIdentity()
+判断一个矩阵是否重置
+```javascript
+p.isIdentity = function() {
+    return this.tx === 0 && this.ty === 0 && this.a === 1 && this.b === 0 && this.c === 0 && this.d === 1;
+};
+```
+
+## equals(matrix)
+判断一个矩阵是否与当前矩阵相等
+```javascript
+p.equals = function(matrix) {
+    return this.tx === matrix.tx && this.ty === matrix.ty && this.a === matrix.a && this.b === matrix.b && this.c === matrix.c && this.d === matrix.d;
+};
+```
+
+## transformPoint(x, y, pt)
+根据这个矩阵变换一个点
+```javascript
+p.localToGlobal = function(x, y, pt) {
+  return this.getConcatenatedMatrix(this._props.matrix).transformPoint(x,y, pt||new createjs.Point());
+};
+```
+
+## decompose(target)
+将矩阵分解为变换属性（x、y、scaleX、scaleY、rotation）。请注意，这些值可能与用于生成矩阵的转换属性不匹配，尽管它们将产生相同的视觉效果。
+
+## copy(matrix)
+Copies all properties from the specified matrix to this matrix.
+```javascript
+p.copy = function(matrix) {
+    return this.setValues(matrix.a, matrix.b, matrix.c, matrix.d, matrix.tx, matrix.ty);
+};
+```
+
+## clone()
+Returns a clone of the Matrix2D instance.
+```javascript
+p.clone = function() {
+    return new Matrix2D(this.a, this.b, this.c, this.d, this.tx, this.ty);
+};
+```
