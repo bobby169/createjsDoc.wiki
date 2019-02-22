@@ -1,4 +1,5 @@
 ## Stage
+#### tick入口方法
 每次tick更新`Stage.prototype.update()`方法
 ```javascript
 let stage = new createjs.Stage("canvasElementId");
