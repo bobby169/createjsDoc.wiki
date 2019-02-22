@@ -1,6 +1,9 @@
-## Stage
+## Stage (Extends Container)
 #### tick入口方法
 每次tick更新`Stage.prototype.update()`方法
+
+A stage is the root level Container for a display list. Each time its tick method is called, it will render its display list to its target canvas.
+
 ```javascript
 let stage = new createjs.Stage("canvasElementId");
 let image = new createjs.Bitmap("imagePath.png");
@@ -62,7 +65,7 @@ p.tick = function(props) {
 };
 ```
 
-## Container
+## Container (Extends DisplayObject)
 
 ```javascript
 p.draw = function(ctx, ignoreCache) {
@@ -100,7 +103,7 @@ p._tick = function(evtObj) {
 };
 ```
 
-## DisplayObject
+## DisplayObject (Extends EventDispatcher)
 DisplayObject是不应直接构造的抽象类。而是构造子类，如Container、Bitmap和Shape。DisplayObject是easeljs库中所有显示类的基类。它定义所有显示对象之间共享的核心属性和方法，例如转换属性（x、y、scalex、scaley等）、缓存和鼠标处理程序。
 ```javascript
 // 将显示对象绘制到指定的上下文中，忽略其可见visible、alpha、阴影shadow和转换transform。
@@ -150,6 +153,112 @@ p._tick = function(evtObj) {
         evtObj.target = null;
         evtObj.propagationStopped = evtObj.immediatePropagationStopped = false;
         this.dispatchEvent(evtObj);
+    }
+};
+```
+
+## Bitmap (extends DisplayObject)
+
+```javascript
+p.draw = function(ctx, ignoreCache) {
+    if (this.DisplayObject_draw(ctx, ignoreCache)) { return true; }
+    var img = this.image, rect = this.sourceRect;
+    if (img.getImage) { img = img.getImage(); }
+    if (!img) { return true; }
+    if (rect) {
+        // some browsers choke on out of bound values, so we'll fix them:
+        var x1 = rect.x, y1 = rect.y, x2 = x1 + rect.width, y2 = y1 + rect.height, x = 0, y = 0, w = img.width, h = img.height;
+        if (x1 < 0) { x -= x1; x1 = 0; }
+        if (x2 > w) { x2 = w; }
+        if (y1 < 0) { y -= y1; y1 = 0; }
+        if (y2 > h) { y2 = h; }
+        ctx.drawImage(img, x1, y1, x2-x1, y2-y1, x, y, x2-x1, y2-y1);
+    } else {
+        ctx.drawImage(img, 0, 0);
+    }
+    return true;
+};
+```
+
+## Shape (Extends DisplayObject)
+
+```javascript
+p.draw = function(ctx, ignoreCache) {
+    if (this.DisplayObject_draw(ctx, ignoreCache)) { return true; }
+    this.graphics.draw(ctx, this);
+    return true;
+};
+```
+
+## Sprite (extends DisplayObject)
+
+```javascript
+p.draw = function(ctx, ignoreCache) {
+    if (this.DisplayObject_draw(ctx, ignoreCache)) { return true; }
+    this._normalizeFrame();
+    var o = this.spriteSheet.getFrame(this._currentFrame|0);
+    if (!o) { return false; }
+    var rect = o.rect;
+    if (rect.width && rect.height) { ctx.drawImage(o.image, rect.x, rect.y, rect.width, rect.height, -o.regX, -o.regY, rect.width, rect.height); }
+    return true;
+};
+```
+
+## MovieClip (extends Container)
+
+```javascript
+p.draw = function(ctx, ignoreCache) {
+    // draw to cache first:
+    if (this.DisplayObject_draw(ctx, ignoreCache)) { return true; }
+    this._updateState();
+    this.Container_draw(ctx, ignoreCache);
+    return true;
+};
+```
+
+## DOMElement (extends DisplayObject)
+```javascript
+p.draw = function(ctx, ignoreCache) {
+    // this relies on the _tick method because draw isn't called if the parent is not visible.
+    // the actual update happens in _handleDrawEnd
+    return true;
+};
+
+p._tick = function(evtObj) {
+    var stage = this.stage;
+    if(stage && stage !== this._oldStage) {
+        this._drawAction && stage.off("drawend", this._drawAction);
+        this._drawAction = stage.on("drawend", this._handleDrawEnd, this);
+        this._oldStage = stage;
+    }
+    this.DisplayObject__tick(evtObj);
+};
+
+p._handleDrawEnd = function(evt) {
+    var o = this.htmlElement;
+    if (!o) { return; }
+    var style = o.style;
+
+    var props = this.getConcatenatedDisplayProps(this._props), mtx = props.matrix;
+
+    var visibility = props.visible ? "visible" : "hidden";
+    if (visibility != style.visibility) { style.visibility = visibility; }
+    if (!props.visible) { return; }
+
+    var oldProps = this._oldProps, oldMtx = oldProps&&oldProps.matrix;
+    var n = 10000; // precision
+
+    if (!oldMtx || !oldMtx.equals(mtx)) {
+        var str = "matrix(" + (mtx.a*n|0)/n +","+ (mtx.b*n|0)/n +","+ (mtx.c*n|0)/n +","+ (mtx.d*n|0)/n +","+ (mtx.tx+0.5|0);
+        style.transform = style.WebkitTransform = style.OTransform = style.msTransform = str +","+ (mtx.ty+0.5|0) +")";
+        style.MozTransform = str +"px,"+ (mtx.ty+0.5|0) +"px)";
+        if (!oldProps) { oldProps = this._oldProps = new createjs.DisplayProps(true, null); }
+        oldProps.matrix.copy(mtx);
+    }
+
+    if (oldProps.alpha != props.alpha) {
+        style.opacity = ""+(props.alpha*n|0)/n;
+        oldProps.alpha = props.alpha;
     }
 };
 ```
