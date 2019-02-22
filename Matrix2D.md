@@ -17,3 +17,28 @@ p.prependMatrix = function(matrix) {
     return this.prepend(matrix.a, matrix.b, matrix.c, matrix.d, matrix.tx, matrix.ty);
 };
 ```
+
+## appendTransform(x, y, scaleX, scaleY, rotation, skewX, skewY, regX, regY)
+从指定的显示对象转换属性生成矩阵属性，并将其附加到此矩阵。非常有用
+
+```javascript
+function demo1 () {
+  let box = game.add.box(100, 100, 'red', {
+    x: 100,
+    y: 100,
+    rotation: 60
+  })
+  console.info(box)
+  let mtx = new createjs.Matrix2D()
+  // 把box的位置信息转换成一个Matrix2D,并append到当前的Matrix2D上
+  let resMtx = mtx.appendTransform(box.x, box.y, box.scaleX, box.scaleY, box.rotation)
+  console.info(resMtx)
+
+  let box2 = game.add.box(50, 50, 'blue')
+  // 现在box2会用box的矩阵变换
+  // box2.transformMatrix = resMtx
+
+  // 或直接获取box的matrix
+  box2.transformMatrix = box.getMatrix()
+}
+```
