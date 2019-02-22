@@ -73,3 +73,24 @@ function demo2 () {
   box2.transformMatrix = resMtx
 }
 ```
+
+## rotate(angle)
+对矩阵应用顺时针旋转转换。 比较少用
+
+## skew(skewX, skew)
+对矩阵应用倾斜转换。比较少用
+
+## scale(x, y)
+对矩阵应用缩放转换。比较少用
+
+## translate(x, y)
+Translates the matrix on the x and y axes.
+```javascript
+p._cacheDraw = function (gl, target, filters, manager) {
+    var mtx = target.getMatrix();
+    mtx = mtx.clone();
+    mtx.scale(1/manager.scale, 1/manager.scale);
+    mtx = mtx.invert();
+    mtx.translate(-manager.offX/manager.scale*target.scaleX, -manager.offY/manager.scale*target.scaleY);
+}
+```
