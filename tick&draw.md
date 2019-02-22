@@ -103,6 +103,9 @@ p._tick = function(evtObj) {
 ## DisplayObject
 
 ```javascript
+// 将显示对象绘制到指定的上下文中，忽略其可见visible、alpha、阴影shadow和转换transform。
+// 如果draw方法调用返回true，（对于重写功能很有用）
+// 注：此方法主要用于内部使用，但可能用于高级用途。
 p.draw = function(ctx, ignoreCache) {
     var cache = this.bitmapCache;
     if(cache && !ignoreCache) {
@@ -111,6 +114,8 @@ p.draw = function(ctx, ignoreCache) {
     return false;
 };
 
+// 将此显示对象的转换、alpha、globalcompositeoperation、剪切路径 clipping path（mask）和阴影shadow应用于**指定的上下文**。
+// 此方法通常在`DisplayObject.draw()`方法之前调用
 p.updateContext = function(ctx) {
     var o=this, mask=o.mask, mtx= o._props.matrix;
 
