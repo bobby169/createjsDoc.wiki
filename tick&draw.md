@@ -156,6 +156,7 @@ p._tick = function(evtObj) {
     }
 };
 
+// Returns a matrix based on this object's current transform
 p.getMatrix = function(matrix) {
   var o = this, mtx = matrix&&matrix.identity() || new createjs.Matrix2D();
   // mtx.appendTransform方法中的参数是createjs自定义的属性，如o.rotation在canvas是没有的，而通过把自定义的rotation通过mtx.appendTransform方法转换成一个矩阵对象，在DisplayObject的updateContext方法中，用ctx.transform(mtx.a,  mtx.b, mtx.c, mtx.d, mtx.tx, mtx.ty)来对DisplayObject进行矩阵变换
