@@ -41,6 +41,12 @@ p.update = function(props) {
     this.dispatchEvent("drawend");
 };
 
+// 在display list当中自动调用，除非TickOnUpdate设置为false，否则`update`方法将自动调用此函数。
+
+// 如果将props对象传递给tick（），则它的所有属性都将复制到传播到侦听器的事件对象。
+
+// easeljs中的一些基于时间的特性（例如sprite/framerate）要求将tick事件对象（或具有delta属性的等效对象）作为props参数传递给tick（）
+
 p.tick = function(props) {
   if (!this.tickEnabled || this.dispatchEvent("tickstart", false, true) === false) { return; }
   var evtObj = new createjs.Event("tick");
