@@ -55,6 +55,8 @@ p.tick = function(props) {
       if (props.hasOwnProperty(n)) { evtObj[n] = props[n]; }
     }
   }
+
+  // 注意，Stage自身无_tick方法，这里会调用父类Container的_tick方法。
   this._tick(evtObj);
   this.dispatchEvent("tickend");
 };
@@ -85,6 +87,7 @@ p.draw = function(ctx, ignoreCache) {
 };
 
 // evtObj事件对象在所有的tick事件中都会触发，evtObj对象在dispatchers中重复使用，以减少构造和垃圾回收的花费。
+// 此方法在Stage的tick方法中被调用
 p._tick = function(evtObj) {
     if (this.tickChildren) {
         for (var i=this.children.length-1; i>=0; i--) {
