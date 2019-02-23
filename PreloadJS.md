@@ -27,7 +27,7 @@ Extends [AbstractLoader](https://createjs.com/docs/preloadjs/classes/AbstractLoa
 
 5. 按队列顺序执行每个加载器的 load 方法， 加载资源。
 
-```
+```javascript
 p._loadNext = function() {
   if (this._paused) {
     return;
@@ -97,7 +97,7 @@ LoadQueue的构造函数有三个参数，都是可选的：
 这个参数不再用了，被LoadItem.crossOrigin取代了。
 
 Creating a Queue
-```
+```javascript
  var queue = new createjs.LoadQueue(true);
 ```
 
@@ -113,7 +113,7 @@ The file object or path to load. A file can be either
 * An object containing properties defined by LoadItem
 * OR A string path to a resource. Note that this kind of load item will be converted to a LoadItem in the background.
 
-```
+```javascript
 queen.loadFile('/img/a.jpg');
 queen.loadFile({
     src:'../img/a.jpg',
@@ -149,7 +149,7 @@ Start a LoadQueue that was created, but not automatically started.
 2. 每个请求绑定事件
 3. 执行所有请求
 
-```
+```javascript
 var queue = new createjs.LoadQueue();
 queue.on("complete", handleComplete);
 queue.loadManifest(fileArray, false); // Note the 2nd argument that tells the queue not to start loading yet
@@ -177,14 +177,14 @@ Look up a LoadItem using either the "id" or "src" that was specified when loadin
 ## 思考
 1. 如何判断加载的类型？
 
-```
+```javascript
 queen.on('fileload',function (evt) {
   if (evt.item.type == "image") { images[evt.item.id] = evt.result; }
 });
 ```
 
 2. 已加载百分比？
-```
+```javascript
 queen.on('progress',function (evt) {
   var progress = evt.progress;
   progress = progress > 1 ? 1 : progress;
@@ -192,7 +192,7 @@ queen.on('progress',function (evt) {
 });
 ```
 3. 根据扩展名获取Type值
-```
+```javascript
 s.getTypeByExtension = function(extension) {
   if (extension == null) {
     return createjs.Types.TEXT;
@@ -231,7 +231,7 @@ s.getTypeByExtension = function(extension) {
 ```
 
 4、 Types.js
-```
+```javascript
 var s ={};
 s.BINARY = "binary";
 s.CSS = "css";
@@ -251,7 +251,7 @@ s.XML = "xml";
 ```
 
 4. 如果item无id则自动生成id
-```
+```javascript
 // If there's no id, set one now.
 var autoId = item.src;
 if (item.id === undefined || item.id === null || item.id === "") {
@@ -260,7 +260,7 @@ if (item.id === undefined || item.id === null || item.id === "") {
 ```
 
 5. 创建loader
-```
+```javascript
 p._createLoader = function (item) {
   if (item._loader != null) { // A plugin already specified a loader
     return item._loader;
@@ -284,7 +284,7 @@ p._createLoader = function (item) {
 6. 网络请求参考[TagRequest](https://createjs.com/docs/preloadjs/files/preloadjs_net_TagRequest.js.html#l41),[XHRRequest](https://createjs.com/docs/preloadjs/files/preloadjs_net_XHRRequest.js.html#l41)
 
 7. event解析
-```
+```javascript
 event.target//对应LoadQueue实例
 event.type //
 event.item //加载的item列表
@@ -292,3 +292,5 @@ event.rawResult //加载的文档中的内容
 event.result //结果文档标签，可以直接解析
 event.loader //指向加载器的实例
 ```
+
+8. 如何自己实现一个AssetManger?
