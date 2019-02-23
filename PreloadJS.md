@@ -1,22 +1,22 @@
 https://www.smashingmagazine.com/2016/02/preload-what-is-it-good-for/
 
-### PreloadJS介绍
+## PreloadJS介绍
 一个可以让你管理和加载各种资源的库，通过tag或XHR的方式进行加载，可以加载的类型有Image，CSS，JS，Audio，JSON，JSONP，XML
 ，Font，SVG
-### LoadQueue 核心类
+## LoadQueue 核心类
 Extends [AbstractLoader](https://createjs.com/docs/preloadjs/classes/AbstractLoader.html)
 
 
 默认情况下PreloadJS将尝试使用XHR加载内容，因为XHR提供了更好的支持和各种事件,然而由于跨域问题,它可能仍然倾向于使用基于标签的加载方式。注意,有些内容需要XHR(纯文本、网络音频),和一些需要标签Tag(HTML音频)，不需要设置，自动处理。
 
-### 基本概念：
+## 基本概念：
 * 加载项（LoadItem）：一个对象，该对象用于描述将要被加载的文件资源（如：id，ext，type，src，tag，path，crossOrign）。
 
 * 加载器：用于加载文件的插件。（如：TagLoader，XHRLoader）
 
 * 加载事件：文件加载过程中的各种事件。（如: progress， complete， fileload）
 
-#### 执行步骤
+## 执行步骤
 1. LoadQueue 会为每个资源生成对应的加载项， 当检测到要加载的资源是对象且为 HTMLAudioElement 时， 将资源的 type 属性值设置为“ sound”。
 
 2. 当加载项生成完毕时， LoadQueue 会为每个资源生成一个加载器。（ 当检测到加载项是文本或XML， LoadQueue 会强制生成 XHRLoader 加载器，当检测到加载项是音频时， LoadQueue 会强制生成 TagLoader 加载器。 其他情况则根据实例化 LoadQueue 时传入的参数生成对应加载器。）
@@ -174,7 +174,7 @@ Look up a LoadItem using either the "id" or "src" that was specified when loadin
 
 ##### .complete(evt)
 
-### 思考
+## 思考
 1. 如何判断加载的类型？
 
 ```
