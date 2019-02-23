@@ -39,7 +39,7 @@ var animation = new createjs.Sprite(spriteSheet, "run");
 ```
 
 ## SpriteSheet原点(regX,regY)
-在用Animate CC制作一个MovieClip元件时，可以Edit Multiple Frames，再Ctrl+A全选所有桢拖动元件到“+”号位置来改变Movie Clip的中心点（一般我们拖动“+”号到MC中心）。在Libray中，右键选中此Movie Clip从右键菜单中选择“Generate Sprite Sheet”。导出的Data数据会带上regX，regY
+在用Animate CC制作一个MovieClip元件时，可以Edit Multiple Frames，再Ctrl+A全选所有桢拖动元件到“+”号位置来改变Movie Clip的中心点（一般我们拖动“+”号到MC中心）。在Libray中，右键选中此Movie Clip从右键菜单中选择“Generate Sprite Sheet”，导出的Data数据会带上regX，regY。
 
 ```javascript
 export default class Ship {
