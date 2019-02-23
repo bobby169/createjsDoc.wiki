@@ -53,6 +53,7 @@ export default class Ship {
       images: [this.game.load.get('ship')],
       frames: [
         // x, y, width, height, imageIndex*, regX*, regY*
+        // fly,die,bubble动画所有帧的中心点都在图片的中央，如果用Sprite来设置中心点，是很难分别设各animations的regX，regY的
         [0, 0, 82, 60, 0, 41, 30],
         [0, 60, 130, 130, 0, 65, 65],
         [0, 190, 130, 130, 0, 65, 65],
