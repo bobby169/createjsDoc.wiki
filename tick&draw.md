@@ -18,6 +18,7 @@ function handleTick(event) {
 ```
 Stage源码分析
 ```javascript
+// 参数props:object对象。Should usually be a Ticker event object, or similar object with a delta property
 p.update = function(props) {
     if (!this.canvas) { return; }
 
