@@ -101,3 +101,8 @@ function handleTick(event) {
    stage.update(event);
 }
 ```
+
+## MovieClip.framerate同上
+要MovieClip.framerate生效，必须设置Tick后`state.update(event)`
+
+例如，如果一个帧速率`framerate = 10`的movieclip被放置在一个以40fps速度更新的阶段上，那么movieclip将大约每4个节拍前进一帧。这并不准确，因为每一次tick之间的时间time在不同的帧之间会略有不同。
