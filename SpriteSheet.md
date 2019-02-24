@@ -91,6 +91,8 @@ p.advance = function(time) {
 };
 ```
 如果设置了spriteSheet.framerate，sprite帧频还是不变，有可能是因为stage.update没有加参数据event
+Note that the Sprite framerate will only work if the stage update method is provided with the `Ticker/tick:event`
+
 ```javascript
 createjs.Ticker.addEventListener("tick", handleTick);
 function handleTick(event) {
