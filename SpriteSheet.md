@@ -39,7 +39,7 @@ var animation = new createjs.Sprite(spriteSheet, "run");
 ```
 
 ## SpriteSheet原点(regX,regY)
-在用Animate CC制作一个MovieClip元件时，可以Edit Multiple Frames，再Ctrl+A全选所有桢拖动元件到“+”号位置来改变Movie Clip的中心点（一般我们拖动“+”号到MC中心）。在Libray中，右键选中此Movie Clip从右键菜单中选择“Generate Sprite Sheet”，导出的Data数据会带上regX，regY。
+在用Animate CC制作一个MovieClip元件时，可以Edit Multiple Frames，再Ctrl+A全选所有帧拖动元件到“+”号位置来改变Movie Clip的中心点（一般我们拖动“+”号到MC中心）。在Libray中，右键选中此Movie Clip从右键菜单中选择“Generate Sprite Sheet”，导出的Data数据会带上regX，regY。
 
 ```javascript
 export default class Ship {
@@ -74,5 +74,28 @@ export default class Ship {
     console.info(this.sprite.regX) // sprite的regX还是为0
     this.sprite.gotoAndPlay('fly')
   }
+}
+```
+
+## data.framerate或Sprite.framerate
+每次tick的时候，Sprite就会执行`advance()`函数向前执行，设置framerate后，Sprite就会以event.delta
+
+#### Sprite源码
+```javascript
+p.advance = function(time) {
+    // 首先看Sprite自身有没有设置framerate，如果没有找spriteSheet.framerate
+    // 我们一般把framerate设置在spriteSheet的data上
+    var fps = this.framerate || this.spriteSheet.framerate;
+    var t = (fps && time != null) ? time/(1000/fps) : 1;
+    this._normalizeFrame(t);
+};
+```
+如果设置了spriteSheet.framerate，sprite帧频还是不变，有可能是因为stage.update没有加参数据event
+```javascript
+createjs.Ticker.addEventListener("tick", handleTick);
+function handleTick(event) {
+   // 这里一定要加上event，如果不加event在tick的时候缺少很多事件属性，如不会有event.delta。
+   // 则spriteSheet的data.framerate不会生效
+   stage.update(event);
 }
 ```
