@@ -11,7 +11,9 @@ stage.addChild(image);
 createjs.Ticker.addEventListener("tick", handleTick);
 function handleTick(event) {
    image.x += 10;
-   stage.update();
+   // 这里一定要加上event，如果不加event在tick的时候缺少很多事件属性，如不会有event.delta。
+   // 则spriteSheet的data.framerate不会生效
+   stage.update(event);
 }
 ```
 Stage源码分析
