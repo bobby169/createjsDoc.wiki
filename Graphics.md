@@ -65,6 +65,14 @@ p.draw = function(ctx, data) {
 };
 ```
 
+## command
+保留对上一个已创建或附加的命令的引用。例如，可以保留对fill命令的引用，以便以后使用以下命令动态更新颜色：
+```javascript
+var myFill = myGraphics.beginFill("red").command;
+// update color later:
+myFill.style = "yellow";
+```
+
 ## append()
 
 ```javascript
@@ -92,12 +100,4 @@ p.moveTo = function(x, y) {
     this.x = x; this.y = y;
 }).prototype.exec = function(ctx) { ctx.moveTo(this.x, this.y); };
 // command实例必有一个exec方法
-```
-
-## command
-保留对上一个已创建或附加的命令的引用。例如，可以保留对fill命令的引用，以便以后使用以下命令动态更新颜色：
-```javascript
-var myFill = myGraphics.beginFill("red").command;
-// update color later:
-myFill.style = "yellow";
 ```
