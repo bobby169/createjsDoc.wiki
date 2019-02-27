@@ -107,6 +107,25 @@ p.moveTo = function(x, y) {
 ## beginFill/f(color)
 使用指定的颜色开始填充。这将结束当前子路径。
 ```javascript
+p.beginFill = function(color) {
+    return this._setFill(color ? new G.Fill(color) : null);
+};
+
+p = (G.Fill = function(style, matrix) {
+    this.style = style;
+    this.matrix = matrix;
+}).prototype;
+p.exec = function(ctx) {
+    if (!this.style) { return; }
+    ctx.fillStyle = this.style;
+    var mtx = this.matrix;
+    if (mtx) { ctx.save(); ctx.transform(mtx.a, mtx.b, mtx.c, mtx.d, mtx.tx, mtx.ty); }
+    ctx.fill();
+    if (mtx) { ctx.restore(); }
+};
+```
+
+```javascript
 let shape = new createjs.Shape()
 shape.graphics.beginFill('red').drawCircle(0, 0, 100)
 ```
