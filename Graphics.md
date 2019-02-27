@@ -156,7 +156,10 @@ p.endStroke = function() {
     return this.beginStroke();
 };
 ```
-
+// [caps=0] butt, round, or square. Defaults to "butt"
+// [joints=0] bevel, round, or miter. Defaults to "miter"
+// [miterLimit=10] If joints is set to "miter", then you can specify a miter limit ratio which controls at what point a mitered joint will be clipped.
+// [ignoreScale=false] 如果为true，则不管活动转换如何，都将以指定的厚度绘制笔划。
 ## setStrokeStyle(thickness  [caps=0]  [joints=0]  [miterLimit=10]  [ignoreScale=false] )
 设置笔划样式。因此可以在一行代码中定义笔划样式和颜色，如：
 ```javascript
