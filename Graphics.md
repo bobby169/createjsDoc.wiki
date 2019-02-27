@@ -100,4 +100,5 @@ p.moveTo = function(x, y) {
     this.x = x; this.y = y;
 }).prototype.exec = function(ctx) { ctx.moveTo(this.x, this.y); };
 // command实例必有一个exec方法
+比如操作command，就相当于操作G.MoveTo()实例对象
 ```
