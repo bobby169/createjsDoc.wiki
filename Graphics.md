@@ -50,4 +50,17 @@ myGraphics.beginFill("blue");
 myGraphics.drawCircle(0, 0, 30);
 ```
 
+## append()
+
+```javascript
+@param {Object} command: 一个graphics command object，其有exec方法
+@param {boolean} clean: 清除参数主要用于内部使用。如果值为true，则表示`stroked` 或 `filled`的时候，command不会生成path。
+p.append = function(command, clean) {
+    // 把command push到当前指令数组中(Uncommitted instructions)
+    this._activeInstructions.push(command);
+    this.command = command;
+    if (!clean) { this._dirty = true; }
+    return this;
+};
+```
 
