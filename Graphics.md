@@ -104,7 +104,7 @@ p.moveTo = function(x, y) {
 // 每次draw时都会调用command的exec方向，操作当前的context进行真正的图形绘制
 ```
 
-## beginFill/f(color)
+## beginFill/f(color) 填充颜色
 使用指定的颜色开始填充。这将结束当前子路径。
 ```javascript
 p.beginFill = function(color) {
@@ -126,6 +126,16 @@ p.exec = function(ctx) {
 ```
 
 ```javascript
+// 画个圆，用红色填充
 let shape = new createjs.Shape()
 shape.graphics.beginFill('red').drawCircle(0, 0, 100)
+```
+
+## beginStroke/s(color) 边框颜色
+以指定的颜色开始笔划。这将结束当前子路径。
+
+```javascript
+// 画条线
+let shape = new createjs.Shape()
+shape.graphics.beginStroke(color).setStrokeStyle(width, 'butt', 'miter').moveTo(x1, y1).lineTo(x2, y2)
 ```
