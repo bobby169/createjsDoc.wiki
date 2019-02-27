@@ -50,6 +50,21 @@ myGraphics.beginFill("blue");
 myGraphics.drawCircle(0, 0, 30);
 ```
 
+## draw()
+```javascript
+// 将显示对象绘制到指定的上下文中，忽略其可见、alpha、阴影和转换。
+// 如果处理了绘图，则返回true（对于重写功能很有用）。
+
+p.draw = function(ctx, data) {
+  this._updateInstructions();
+  var instr = this._instructions;
+  for (var i=this._storeIndex, l=instr.length; i<l; i++) {
+    // 执行command exec命令
+    instr[i].exec(ctx, data);
+  }
+};
+```
+
 ## append()
 
 ```javascript
@@ -62,5 +77,17 @@ p.append = function(command, clean) {
     if (!clean) { this._dirty = true; }
     return this;
 };
+```
+command长什么样子？我们先看一下moveTo方法
+```javascript
+p.moveTo = function(x, y) {
+  return this.append(new G.MoveTo(x,y), true);
+};
+// 这里的`new G.MoveTo(x,y)`就是一个command
+
+(G.MoveTo = function(x, y) {
+    this.x = x; this.y = y;
+}).prototype.exec = function(ctx) { ctx.moveTo(this.x, this.y); };
+// command实例必有一个exec方法
 ```
 
