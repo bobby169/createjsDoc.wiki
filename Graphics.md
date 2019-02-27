@@ -73,7 +73,10 @@ p.draw = function(ctx, data) {
 p.append = function(command, clean) {
     // 把command push到当前指令数组中(Uncommitted instructions)
     this._activeInstructions.push(command);
+
+    // 这里非常重要，每次append的时候，把当前command引用保存到graphics.command。就可以直接操作graphics.command了
     this.command = command;
+
     if (!clean) { this._dirty = true; }
     return this;
 };
