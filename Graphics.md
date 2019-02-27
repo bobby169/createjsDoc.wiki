@@ -156,3 +156,26 @@ p.endStroke = function() {
     return this.beginStroke();
 };
 ```
+
+## setStrokeStyle(thickness  [caps=0]  [joints=0]  [miterLimit=10]  [ignoreScale=false] )
+设置笔划样式。因此可以在一行代码中定义笔划样式和颜色，如：
+```javascript
+myGraphics.setStrokeStyle(8,"round").beginStroke("#F00");
+```
+
+```javascript
+p = (G.StrokeStyle = function(width, caps, joints, miterLimit, ignoreScale) {
+    this.width = width;
+    this.caps = caps;
+    this.joints = joints;
+    this.miterLimit = miterLimit;
+    this.ignoreScale = ignoreScale;
+}).prototype;
+p.exec = function(ctx) {
+    ctx.lineWidth = (this.width == null ? "1" : this.width);
+    ctx.lineCap = (this.caps == null ? "butt" : (isNaN(this.caps) ? this.caps : Graphics.STROKE_CAPS_MAP[this.caps]));
+    ctx.lineJoin = (this.joints == null ? "miter" : (isNaN(this.joints) ? this.joints : Graphics.STROKE_JOINTS_MAP[this.joints]));
+    ctx.miterLimit = (this.miterLimit == null ? "10" : this.miterLimit);
+    ctx.ignoreScale = (this.ignoreScale == null ? false : this.ignoreScale);
+};
+```
