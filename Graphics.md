@@ -182,3 +182,36 @@ p.exec = function(ctx) {
     ctx.ignoreScale = (this.ignoreScale == null ? false : this.ignoreScale);
 };
 ```
+// [segments] Array 指定虚线图案的数组，在线条和间隙之间交替。例如，[20,10]将创建一个由20个像素线组成的图案，它们之间有10个像素间隔。传递空数组或空数组将清除现有的笔划短划线。
+// [offset=0] 虚线图案的偏移offset
+## setStrokeDash( [segments]  [offset=0] )
+
+```javascript
+var dashCmd;
+var game = new hb.Game({
+},{
+    create:function () {
+        var shape = new createjs.Shape();
+        game.stage.addChild(shape);
+
+        // set a stroke dash, and save the command object:
+        dashCmd = shape.graphics.setStrokeDash([10,5]).command;
+        // draw a couple of rectangles with the stroke dash:
+        shape.graphics.setStrokeStyle(2).beginStroke("black").rect(20,20,100,100);
+        // this rectangle is drawn backwards, which will reverse the direction of the effect:
+        shape.graphics.setStrokeStyle(10).beginStroke("blue").rect(240,20,-100,100);
+
+        // reset the stroke dash, and draw a red rectangle:
+        shape.graphics.setStrokeDash();
+        shape.graphics.setStrokeStyle(4).beginStroke("red").rect(260,20,100,100);
+
+        // dotted dash:
+        shape.graphics.setStrokeDash([2,2]);
+        shape.graphics.setStrokeStyle(2).beginStroke("green").rect(380,20,100,100);
+    },
+    update:function () {
+        // increment the offset to animate the marching ants:
+        dashCmd.offset++;
+    }
+})
+```
