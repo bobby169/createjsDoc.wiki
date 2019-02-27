@@ -221,3 +221,26 @@ var game = new hb.Game({
     }
 })
 ```
+
+## closePath/cp()
+
+```javascript
+p.closePath = function() {
+    return this._activeInstructions.length ? this.append(new G.ClosePath()) : this;
+};
+
+(G.ClosePath = function() {
+}).prototype.exec = function(ctx) { ctx.closePath(); };
+```
+
+## clear/c()
+清除所有绘图命令，有效地重置此Graphics instance。任何线条和填充样式都需要重新定义才能在明确的调用后绘制形状。
+
+```javascript
+p.clear = function() {
+    this._instructions.length = this._activeInstructions.length = this._commitIndex = 0;
+    this._strokeStyle = this._oldStrokeStyle = this._stroke = this._fill = this._strokeDash = this._oldStrokeDash = null;
+    this._dirty = this._strokeIgnoreScale = false;
+    return this;
+};
+```
