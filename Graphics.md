@@ -156,6 +156,12 @@ p.endStroke = function() {
     return this.beginStroke();
 };
 ```
+
+```javascript
+let star = new createjs.Shape()
+star.graphics.setStrokeStyle(1).beginStroke(createjs.Graphics.getRGB(255, 255, 0)).beginFill('#FF0').endStroke().drawPolyStar(0, 0, 80, 5, 0.6, -90)
+```
+
 ##### [caps=0] butt, round, or square. Defaults to "butt"
 ##### [joints=0] bevel, round, or miter. Defaults to "miter"
 ##### [miterLimit=10] If joints is set to "miter", then you can specify a miter limit ratio which controls at what point a mitered joint will be clipped.
