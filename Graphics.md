@@ -100,5 +100,6 @@ p.moveTo = function(x, y) {
     this.x = x; this.y = y;
 }).prototype.exec = function(ctx) { ctx.moveTo(this.x, this.y); };
 // command实例必有一个exec方法
-比如操作command，就相当于操作G.MoveTo()实例对象
+// 比如操作command，就相当于操作G.MoveTo()实例对象
+// 每次draw时都会调用command的exec方向，操作当前的context进行真正的图形绘制
 ```
