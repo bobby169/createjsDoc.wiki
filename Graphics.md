@@ -1,2 +1,7 @@
 # Graphics
 Graphics类公开了一个易于使用的API，用于生成矢量绘图指令并将它们绘制到指定的上下文。请注意，您可以通过调用`graphics/draw`来使用图形，而不依赖于easeljs框架。或者直接与`Shape`对象一起使用，在EaselJS显示列表的上下文上绘制矢量图形。
+
+使用Graphics类有两种方法
+1. 先实例化Graphics类，再调用实例中的方法
+2. `new Graphics().command`，用`Graphics/append`将其添加到graphics队列中。
+前者抽象后者，简化开始和结束路径、填充和笔画。
