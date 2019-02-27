@@ -14,3 +14,17 @@ g.beginStroke("#000000");
 g.beginFill("red");
 g.drawCircle(0,0,30);
 ```
+
+所有的绘图方法，都返回Graphics实例，因此方向可以用链式写法。例如，
+```javascript
+myGraphics.beginStroke("red").beginFill("blue").drawRect(20, 20, 100, 50);
+```
+
+每个graphics API方法都会生成一个command object 
+```javascript
+var fillCommand = myGraphics.beginFill("red").command;
+// ... later, update the fill style/color:
+fillCommand.style = "blue";
+// or change it to a bitmap fill:
+fillCommand.bitmap(myImage);
+```
