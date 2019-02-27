@@ -244,3 +244,14 @@ p.clear = function() {
     return this;
 };
 ```
+
+## decodePath/p(str)
+将压缩编码的路径字符串解码为一系列绘图指令。此格式不是供人阅读的，而是供创作工具使用的。该格式使用base64字符集（每个字符代表6位）定义一系列绘图命令。
+
+如Adobe AN生成的进行解码绘图指令
+
+```javascript
+this.shape_64 = new cjs.Shape();
+this.shape_64.graphics.f("#573E24").s().p("AgTBBQgSgCgCgSIAAhZQACgSASgCIAnAAQASACACASIAABZQgCASgSACg");
+this.shape_64.setTransform(-97.3,-20.1);
+```
