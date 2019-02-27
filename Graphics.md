@@ -139,3 +139,20 @@ shape.graphics.beginFill('red').drawCircle(0, 0, 100)
 let shape = new createjs.Shape()
 shape.graphics.beginStroke(color).setStrokeStyle(width, 'butt', 'miter').moveTo(x1, y1).lineTo(x2, y2)
 ```
+
+## endFill/ef()
+结束当前子路径，并开始一个没有填充的新路径。功能上与`beginfill（null）`相同。
+
+```javascript
+p.endFill = function() {
+    return this.beginFill();
+};
+```
+
+## endStroke/es()
+结束当前子路径，并开始一个没有笔画的新路径。功能上与`beginstroke（null）`相同。
+```javascript
+p.endStroke = function() {
+    return this.beginStroke();
+};
+```
