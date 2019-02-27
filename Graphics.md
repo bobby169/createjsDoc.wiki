@@ -40,5 +40,14 @@ myGraphics.append(circle);
 var fill = new createjs.Graphics.Fill("red");
 myGraphics.append(fill);
 ```
+这些方法可以一起使用，例如插入自定义命令：
+
+```javascript
+myGraphics.beginFill("red");
+var customCommand = new CustomSpiralCommand(etc);
+myGraphics.append(customCommand);
+myGraphics.beginFill("blue");
+myGraphics.drawCircle(0, 0, 30);
+```
 
 
