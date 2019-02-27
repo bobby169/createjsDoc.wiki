@@ -28,3 +28,17 @@ fillCommand.style = "blue";
 // or change it to a bitmap fill:
 fillCommand.bitmap(myImage);
 ```
+
+为了更直接地控制渲染，可以直接实例化command objects并将其附加到图形队列中。在这种情况下，你需要手动管理路径创建，并确保将`fill/stroke`应用于定义的路径：
+```javascript
+// start a new path. Graphics.beginCmd is a reusable BeginPath instance:
+myGraphics.append(createjs.Graphics.beginCmd);
+// we need to define the path before applying the fill:
+var circle = new createjs.Graphics.Circle(0,0,30);
+myGraphics.append(circle);
+// fill the path we just defined:
+var fill = new createjs.Graphics.Fill("red");
+myGraphics.append(fill);
+```
+
+
