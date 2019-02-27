@@ -57,7 +57,7 @@ myGraphics.drawCircle(0, 0, 30);
 
 p.draw = function(ctx, data) {
   this._updateInstructions();
-  var instr = this._instructions;
+  var instr = this._instructions; // 当前需要绘制的图形命令
   for (var i=this._storeIndex, l=instr.length; i<l; i++) {
     // 执行command exec命令
     instr[i].exec(ctx, data);
