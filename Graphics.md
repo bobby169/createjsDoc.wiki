@@ -156,10 +156,10 @@ p.endStroke = function() {
     return this.beginStroke();
 };
 ```
-#### [caps=0] butt, round, or square. Defaults to "butt"
-#### [joints=0] bevel, round, or miter. Defaults to "miter"
-#### [miterLimit=10] If joints is set to "miter", then you can specify a miter limit ratio which controls at what point a mitered joint will be clipped.
-#### [ignoreScale=false] 如果为true，则不管活动转换如何，都将以指定的厚度绘制笔划。
+##### [caps=0] butt, round, or square. Defaults to "butt"
+##### [joints=0] bevel, round, or miter. Defaults to "miter"
+##### [miterLimit=10] If joints is set to "miter", then you can specify a miter limit ratio which controls at what point a mitered joint will be clipped.
+##### [ignoreScale=false] 如果为true，则不管活动转换如何，都将以指定的厚度绘制笔划。
 ## setStrokeStyle(thickness  [caps=0]  [joints=0]  [miterLimit=10]  [ignoreScale=false] )
 设置笔划样式。因此可以在一行代码中定义笔划样式和颜色，如：
 ```javascript
@@ -182,8 +182,8 @@ p.exec = function(ctx) {
     ctx.ignoreScale = (this.ignoreScale == null ? false : this.ignoreScale);
 };
 ```
-#### [segments] Array 指定虚线图案的数组，在线条和间隙之间交替。例如，[20,10]将创建一个由20个像素线组成的图案，它们之间有10个像素间隔。传递空数组或空数组将清除现有的笔划短划线。
-#### [offset=0] 虚线图案的偏移offset
+##### [segments] Array 指定虚线图案的数组，在线条和间隙之间交替。例如，[20,10]将创建一个由20个像素线组成的图案，它们之间有10个像素间隔。传递空数组或空数组将清除现有的笔划短划线。
+##### [offset=0] 虚线图案的偏移offset
 ## setStrokeDash( [segments]  [offset=0] )
 
 ```javascript
