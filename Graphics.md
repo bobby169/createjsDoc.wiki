@@ -4,4 +4,13 @@ Graphics类公开了一个易于使用的API，用于生成矢量绘图指令并
 使用Graphics类有两种方法
 1. 先实例化Graphics类，再调用实例中的方法
 2. `new Graphics().command`，用`Graphics/append`将其添加到graphics队列中。
+
 前者抽象后者，简化开始和结束路径、填充和笔画。
+
+```javascript
+var g = new createjs.Graphics();
+g.setStrokeStyle(1);
+g.beginStroke("#000000");
+g.beginFill("red");
+g.drawCircle(0,0,30);
+```
