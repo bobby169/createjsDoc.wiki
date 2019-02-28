@@ -48,7 +48,16 @@
 [arc()](http://www.w3school.com.cn/tags/canvas_arc.asp)	| 创建弧/曲线（用于创建圆形或部分圆）
 [arcTo()](http://www.w3school.com.cn/tags/canvas_arcto.asp)	| 创建两切线之间的弧/曲线
 [isPointInPath()](http://www.w3school.com.cn/tags/canvas_ispointinpath.asp)	| 如果指定的点位于当前路径中，则返回 true，否则返回 false
-											
+
+## 转换
+方法 | 描述
+--- | ---
+[scale()](http://www.w3school.com.cn/tags/canvas_scale.asp)	 | 缩放当前绘图至更大或更小
+[rotate()](http://www.w3school.com.cn/tags/canvas_rotate.asp) | 旋转当前绘图
+[translate()](http://www.w3school.com.cn/tags/canvas_translate.asp) | 重新映射画布上的 (0,0) 位置
+[transform()](http://www.w3school.com.cn/tags/canvas_transform.asp) | 替换绘图的当前转换矩阵
+[setTransform()](http://www.w3school.com.cn/tags/canvas_settransform.asp) | 将当前转换重置为单位矩阵。然后运行 transform()
+																
 	
 我们要知道，一个图形对象上的每一点像素都是从上到下一行一行（每一行里又是从左到右）有序地排列着的，而每一个像素又有四个数值（RGBA）表示它的颜色。
 
