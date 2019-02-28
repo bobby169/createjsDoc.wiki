@@ -10,8 +10,14 @@
 [shadowOffsetX](http://www.w3school.com.cn/tags/canvas_shadowoffsetx.asp)	 | 设置或返回阴影距形状的水平距离
 [shadowOffsetY](http://www.w3school.com.cn/tags/canvas_shadowoffsety.asp)	 | 设置或返回阴影距形状的垂直距离
 
+方法 | 描述
+--- | ---
+[createLinearGradient()](http://www.w3school.com.cn/tags/canvas_createlineargradient.asp)	| 创建线性渐变（用在画布内容上）
+[createPattern()](http://www.w3school.com.cn/tags/canvas_createpattern.asp)	 |  在指定的方向上重复指定的元素
+[createRadialGradient()](http://www.w3school.com.cn/tags/canvas_createradialgradient.asp)	| 创建放射状/环形的渐变（用在画布内容上）
+[addColorStop()](http://www.w3school.com.cn/tags/canvas_addcolorstop.asp)	|  规定渐变对象中的颜色和停止位置
 
-
+	
 我们要知道，一个图形对象上的每一点像素都是从上到下一行一行（每一行里又是从左到右）有序地排列着的，而每一个像素又有四个数值（RGBA）表示它的颜色。
 
 比如下方有一个非常简单的图形对象（假设我把它放大了75倍，方便查看），它一共只有四个像素点，这四个像素点的RGBA数值分别是(255,255,0,255)、(0,255,64,255)、(43,149,255,255)、(236,103,100,51)  ：
