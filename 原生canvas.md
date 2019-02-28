@@ -1,4 +1,12 @@
 # [canvas参考手册](http://www.w3school.com.cn/tags/html_ref_canvas.asp)
+
+canvas绘图API都保存在canvas.getContext('2d')对象上的
+```javascript
+let canvas = document.createElement('canvas');
+let ctx = canvas.getContext('2d')
+console.info(ctx)
+```
+
 ## 颜色、样式和阴影
 
 属性 | 描述
