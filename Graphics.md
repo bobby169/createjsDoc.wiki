@@ -120,7 +120,7 @@ p.exec = function(ctx) {
     ctx.fillStyle = this.style;
     var mtx = this.matrix;
     if (mtx) { ctx.save(); ctx.transform(mtx.a, mtx.b, mtx.c, mtx.d, mtx.tx, mtx.ty); }
-    ctx.fill();
+    ctx.fill(); // 非常重要
     if (mtx) { ctx.restore(); }
 };
 ```
@@ -135,10 +135,31 @@ shape.graphics.beginFill('red').drawCircle(0, 0, 100)
 以指定的颜色开始笔划。这将结束当前子路径。
 
 ```javascript
+p.beginStroke = function(color) {
+    return this._setStroke(color ? new G.Stroke(color) : null);
+};
+
+p = (G.Stroke = function(style, ignoreScale) {
+    this.style = style;
+    this.ignoreScale = ignoreScale;
+}).prototype;
+p.exec = function(ctx) {
+    if (!this.style) { return; }
+    ctx.strokeStyle = this.style;
+    if (this.ignoreScale) { ctx.save(); ctx.setTransform(1,0,0,1,0,0); }
+    ctx.stroke(); // 非常重要
+    if (this.ignoreScale) { ctx.restore(); }
+};
+```
+
+```javascript
 // 画条线
 let shape = new createjs.Shape()
 shape.graphics.beginStroke(color).setStrokeStyle(width, 'butt', 'miter').moveTo(x1, y1).lineTo(x2, y2)
 ```
+思考？上面代码，我们在画一条线段的时候，在结尾并没有执行stroke()方法，但是用原生canvas绘图，前面的moveTo,lineTo是绘制path。最后一定要执行stroke()才是真正的绘制。然后上面的代码并没有执行stroke()方法，为什么呢？
+
+原来在执行beginStroke(color)的时候，就会调用 new G.Stroke(color)，其中就有ctx.stroke()
 
 ## endFill/ef()
 结束当前子路径，并开始一个没有填充的新路径。功能上与`beginfill（null）`相同。
