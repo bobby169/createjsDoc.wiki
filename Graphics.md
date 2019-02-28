@@ -64,8 +64,8 @@ p.draw = function(ctx, data) {
   }
 };
 ```
-`Graphics`类没有继承DisplayObject类，其中的draw()方法不会被执行，要执行其中的draw()怎么办呢？
-就必须用到`Shape`类，因为Shape类继承了DisplayObject类，会自动执行其draw()方法。其中会执行Graphics类中的draw()方法
+`Graphics`类没有继承`DisplayObject`类，其中的`draw()`方法不会被执行，要执行其中的`draw()`怎么办呢？
+就必须用到`Shape`类，因为`Shape`类继承了`DisplayObject`类，会自动执行其`draw()`方法。再内部调用`Graphics`类中的`draw()`方法
 
 ```javascript
 // Shape类
