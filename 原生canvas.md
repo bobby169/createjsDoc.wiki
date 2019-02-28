@@ -25,6 +25,14 @@
 [lineWidth](http://www.w3school.com.cn/tags/canvas_linewidth.asp) | 设置或返回当前的线条宽度
 [miterLimit](http://www.w3school.com.cn/tags/canvas_miterlimit.asp) | 设置或返回最大斜接长度
 				
+## 矩形
+方法 | 描述
+--- | ---
+[rect()](http://www.w3school.com.cn/tags/canvas_rect.asp)	| 创建矩形
+[fillRect()](http://www.w3school.com.cn/tags/canvas_fillrect.asp) | 绘制“被填充”的矩形
+[strokeRect()](http://www.w3school.com.cn/tags/canvas_strokerect.asp) | 绘制矩形（无填充）
+[clearRect()](http://www.w3school.com.cn/tags/canvas_clearrect.asp) | 在给定的矩形内清除指定的像素
+				
 	
 我们要知道，一个图形对象上的每一点像素都是从上到下一行一行（每一行里又是从左到右）有序地排列着的，而每一个像素又有四个数值（RGBA）表示它的颜色。
 
