@@ -7,6 +7,16 @@ let ctx = canvas.getContext('2d')
 console.info(ctx)
 ```
 
+```javascript
+var c=document.getElementById("myCanvas");
+var ctx=c.getContext("2d");
+ctx.beginPath();
+ctx.moveTo(0,0);
+ctx.lineTo(300,150);
+ctx.stroke();
+```
+**注意：在绘制前，只是设置了样式，或绘制的路径，最后一步context.stroke()或context.fill()才是真正的绘制，前面的操作看不见。**
+
 ## 颜色、样式和阴影
 
 属性 | 描述
