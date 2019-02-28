@@ -70,7 +70,25 @@
 [fillText()](http://www.w3school.com.cn/tags/canvas_filltext.asp) | 在画布上绘制“被填充的”文本
 [strokeText()](http://www.w3school.com.cn/tags/canvas_stroketext.asp) | 在画布上绘制文本（无填充）
 [measureText()](http://www.w3school.com.cn/tags/canvas_measuretext.asp) | 返回包含指定文本宽度的对象
-																								
+
+## 图像绘制
+方法 | 描述
+--- | ---
+[drawImage()](http://www.w3school.com.cn/tags/canvas_drawimage.asp) | 向画布上绘制图像、画布或视频
+
+## 像素操作
+属性 | 描述
+--- | ---
+[width](http://www.w3school.com.cn/tags/canvas_imagedata_width.asp)	| 返回 ImageData 对象的宽度
+[height](http://www.w3school.com.cn/tags/canvas_imagedata_height.asp)	| 返回 ImageData 对象的高度
+[data](http://www.w3school.com.cn/tags/canvas_imagedata_data.asp)	| 返回一个对象，其包含指定的 ImageData 对象的图像数据
+
+方法 | 描述
+--- | ---
+[createImageData()](http://www.w3school.com.cn/tags/canvas_createimagedata.asp) | 创建新的、空白的 ImageData 对象
+[getImageData()](http://www.w3school.com.cn/tags/canvas_getimagedata.asp)	| 返回 ImageData 对象，该对象为画布上指定的矩形复制像素数据
+[putImageData()](http://www.w3school.com.cn/tags/canvas_putimagedata.asp)	| 把图像数据（从指定的 ImageData 对象）放回画布上
+																										
 	
 我们要知道，一个图形对象上的每一点像素都是从上到下一行一行（每一行里又是从左到右）有序地排列着的，而每一个像素又有四个数值（RGBA）表示它的颜色。
 
