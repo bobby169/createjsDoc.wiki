@@ -1,4 +1,16 @@
-## [canvas参考手册](http://www.w3school.com.cn/tags/html_ref_canvas.asp)
+# [canvas参考手册](http://www.w3school.com.cn/tags/html_ref_canvas.asp)
+## 颜色、样式和阴影
+
+属性 | 描述
+---|---
+[fillStyle](http://www.w3school.com.cn/tags/canvas_fillstyle.asp)	 | 设置或返回用于填充绘画的颜色、渐变或模式
+[strokeStyle](http://www.w3school.com.cn/tags/canvas_strokestyle.asp)	 | 设置或返回用于笔触的颜色、渐变或模式
+[shadowColor](http://www.w3school.com.cn/tags/canvas_shadowcolor.asp)	 | 设置或返回用于阴影的颜色
+[shadowBlur](http://www.w3school.com.cn/tags/canvas_shadowblur.asp)	 | 设置或返回用于阴影的模糊级别
+[shadowOffsetX](http://www.w3school.com.cn/tags/canvas_shadowoffsetx.asp)	 | 设置或返回阴影距形状的水平距离
+[shadowOffsetY](http://www.w3school.com.cn/tags/canvas_shadowoffsety.asp)	 | 设置或返回阴影距形状的垂直距离
+
+
 
 我们要知道，一个图形对象上的每一点像素都是从上到下一行一行（每一行里又是从左到右）有序地排列着的，而每一个像素又有四个数值（RGBA）表示它的颜色。
 
