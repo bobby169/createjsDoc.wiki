@@ -32,7 +32,23 @@
 [fillRect()](http://www.w3school.com.cn/tags/canvas_fillrect.asp) | 绘制“被填充”的矩形
 [strokeRect()](http://www.w3school.com.cn/tags/canvas_strokerect.asp) | 绘制矩形（无填充）
 [clearRect()](http://www.w3school.com.cn/tags/canvas_clearrect.asp) | 在给定的矩形内清除指定的像素
-				
+
+## 路径
+方法 | 描述
+--- | ---
+[fill()](http://www.w3school.com.cn/tags/canvas_fill.asp)	| 填充当前绘图（路径）
+[stroke()](http://www.w3school.com.cn/tags/canvas_stroke.asp) | 绘制已定义的路径
+[beginPath()](http://www.w3school.com.cn/tags/canvas_beginpath.asp) | 起始一条路径，或重置当前路径
+[moveTo()](http://www.w3school.com.cn/tags/canvas_moveto.asp) | 把路径移动到画布中的指定点，不创建线条
+[closePath()](http://www.w3school.com.cn/tags/canvas_closepath.asp) | 创建从当前点回到起始点的路径
+[lineTo()](http://www.w3school.com.cn/tags/canvas_lineto.asp) | 添加一个新点，然后在画布中创建从该点到最后指定点的线条
+[clip()](http://www.w3school.com.cn/tags/canvas_clip.asp)	| 从原始画布剪切任意形状和尺寸的区域
+[quadraticCurveTo()](http://www.w3school.com.cn/tags/canvas_quadraticcurveto.asp) | 创建二次贝塞尔曲线
+[bezierCurveTo()](http://www.w3school.com.cn/tags/canvas_beziercurveto.asp)	 | 创建三次方贝塞尔曲线
+[arc()](http://www.w3school.com.cn/tags/canvas_arc.asp)	| 创建弧/曲线（用于创建圆形或部分圆）
+[arcTo()](http://www.w3school.com.cn/tags/canvas_arcto.asp)	| 创建两切线之间的弧/曲线
+[isPointInPath()](http://www.w3school.com.cn/tags/canvas_ispointinpath.asp)	| 如果指定的点位于当前路径中，则返回 true，否则返回 false
+											
 	
 我们要知道，一个图形对象上的每一点像素都是从上到下一行一行（每一行里又是从左到右）有序地排列着的，而每一个像素又有四个数值（RGBA）表示它的颜色。
 
