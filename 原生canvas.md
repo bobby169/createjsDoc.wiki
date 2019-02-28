@@ -88,8 +88,23 @@
 [createImageData()](http://www.w3school.com.cn/tags/canvas_createimagedata.asp) | 创建新的、空白的 ImageData 对象
 [getImageData()](http://www.w3school.com.cn/tags/canvas_getimagedata.asp)	| 返回 ImageData 对象，该对象为画布上指定的矩形复制像素数据
 [putImageData()](http://www.w3school.com.cn/tags/canvas_putimagedata.asp)	| 把图像数据（从指定的 ImageData 对象）放回画布上
-																										
-	
+
+## 合成
+属性 | 描述
+--- | ---
+[globalAlpha](http://www.w3school.com.cn/tags/canvas_globalalpha.asp) | 设置或返回绘图的当前 alpha 或透明值
+[globalCompositeOperation](http://www.w3school.com.cn/tags/canvas_globalcompositeoperation.asp) | 设置或返回新图像如何绘制到已有的图像上
+
+## 其他
+方法 | 描述
+--- | ---
+save()	| 保存当前环境的状态
+restore() | 返回之前保存过的路径状态和属性
+createEvent()	|
+getContext()	|
+toDataURL()	|																													
+
+## 图像像素	
 我们要知道，一个图形对象上的每一点像素都是从上到下一行一行（每一行里又是从左到右）有序地排列着的，而每一个像素又有四个数值（RGBA）表示它的颜色。
 
 比如下方有一个非常简单的图形对象（假设我把它放大了75倍，方便查看），它一共只有四个像素点，这四个像素点的RGBA数值分别是(255,255,0,255)、(0,255,64,255)、(43,149,255,255)、(236,103,100,51)  ：
