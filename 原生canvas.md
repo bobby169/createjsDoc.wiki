@@ -17,6 +17,14 @@
 [createRadialGradient()](http://www.w3school.com.cn/tags/canvas_createradialgradient.asp)	| 创建放射状/环形的渐变（用在画布内容上）
 [addColorStop()](http://www.w3school.com.cn/tags/canvas_addcolorstop.asp)	|  规定渐变对象中的颜色和停止位置
 
+## 线条样式
+属性 | 描述
+--- | ---
+[lineCap](http://www.w3school.com.cn/tags/canvas_linecap.asp)	| 设置或返回线条的结束端点样式
+[lineJoin](http://www.w3school.com.cn/tags/canvas_linejoin.asp) | 设置或返回两条线相交时，所创建的拐角类型
+[lineWidth](http://www.w3school.com.cn/tags/canvas_linewidth.asp) | 设置或返回当前的线条宽度
+[miterLimit](http://www.w3school.com.cn/tags/canvas_miterlimit.asp) | 设置或返回最大斜接长度
+				
 	
 我们要知道，一个图形对象上的每一点像素都是从上到下一行一行（每一行里又是从左到右）有序地排列着的，而每一个像素又有四个数值（RGBA）表示它的颜色。
 
