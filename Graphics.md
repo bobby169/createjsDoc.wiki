@@ -64,7 +64,17 @@ p.draw = function(ctx, data) {
   }
 };
 ```
+`Graphics`类没有继承DisplayObject类，其中的draw()方法不会被执行，要执行其中的draw()怎么办呢？
+就必须用到`Shape`类，因为Shape类继承了DisplayObject类，会自动执行其draw()方法。其中会执行Graphics类中的draw()方法
 
+```javascript
+// Shape类
+p.draw = function(ctx, ignoreCache) {
+    if (this.DisplayObject_draw(ctx, ignoreCache)) { return true; }
+    this.graphics.draw(ctx, this); // 执行graphics实例中的draw方法
+    return true;
+};
+```
 ## command
 保留对上一个已创建或附加的命令的引用。例如，可以保留对fill命令的引用，以便以后使用以下命令动态更新颜色：
 ```javascript
