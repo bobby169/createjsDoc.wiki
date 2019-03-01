@@ -65,3 +65,21 @@ wallHitArea = wall.hitArea;
 
 ## mouseChildren:true
 指示该container中的children对象单独启用鼠标/指针交互，如果设为false，类似于事件冒泡，如果children中的click触发，则Container也会触发。如果一个Button是一个Container，其addChild(label)，如果Button.mouseChildren = false。则点击Button的click事件会执行，而label的click事件不会执行。即Container事件不会向children传递。
+
+## numChildren
+Returns the number of children in the container.
+
+## tickChildren: true
+如果false，则Container中的tick事件不会传递到children，这可以提供一些性能优势。除了防止发送“tick”事件外，它还将防止某些显示对象上与tick相关的update。（ex. Sprite & MovieClip frame advancing, DOMElement visibility handling）
+
+```javascript
+p._tick = function(evtObj) {
+    if (this.tickChildren) { // 是否允许children更新tick事件
+        for (var i=this.children.length-1; i>=0; i--) {
+            var child = this.children[i];
+            if (child.tickEnabled && child._tick) { child._tick(evtObj); }
+        }
+    }
+    this.DisplayObject__tick(evtObj);
+};
+```
