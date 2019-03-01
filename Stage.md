@@ -64,6 +64,19 @@ dragger.on('pressmove', function (evt) {
 })
 ```
 
+## tickOnUpdate: true
+如果为true，则在stage上的显示对象渲染之前会调用tick()方法
+
+```javascript
+p.update = function(props) {
+  if (!this.canvas) { return; }
+
+  if (this.tickOnUpdate) { this.tick(props); } // 判断执行this.tick
+
+  if (this.dispatchEvent("drawstart", false, true) === false) { return; }
+  createjs.DisplayObject._snapToPixelEnabled = this.snapToPixelEnabled;
+```
+
 ## handleEvent
 当收到Tick事件时调用阶段更新方法的默认事件处理程序。这允许您直接在ticker上将阶段实例注册为事件侦听器
 
