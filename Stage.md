@@ -32,7 +32,39 @@ p.update = function(props) {
 };
 ```
 
-## handleEvent()
+## mouseInBounds: false
+指示鼠标当前是否在画布边界bounds内。
+
+## mouseMoveOutside: false
+如果为true，则当鼠标离开目标画布时，将继续调用鼠标移动事件。See `mouseInBounds`, and `MouseEvent` x/y/rawX/rawY.
+
+```javascript
+// this lets our drag continue to track the mouse even when it leaves the canvas:
+// play with commenting this out to see the difference.
+game.stage.mouseMoveOutside = true
+
+let circle = new createjs.Shape()
+circle.graphics.beginFill('red').drawCircle(0, 0, 50)
+
+let label = new createjs.Text('drag me', 'bold 14px Arial', '#FFFFFF')
+label.textAlign = 'center'
+label.y = -7
+
+let dragger = new createjs.Container()
+dragger.x = dragger.y = 100
+dragger.addChild(circle, label)
+game.stage.addChild(dragger)
+
+dragger.on('pressmove', function (evt) {
+  // currentTarget will be the container that the event listener was added to:
+  evt.currentTarget.x = evt.stageX
+  evt.currentTarget.y = evt.stageY
+  // make sure to redraw the stage to show the change:
+  game.stage.update()
+})
+```
+
+## handleEvent
 当收到Tick事件时调用阶段更新方法的默认事件处理程序。这允许您直接在ticker上将阶段实例注册为事件侦听器
 
 ```javascript
