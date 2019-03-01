@@ -62,3 +62,6 @@ wall.cache(0, 0, 190, 640);
 wallImg = wall.cacheCanvas;
 wallHitArea = wall.hitArea;
 ```
+
+## mouseChildren:true
+指示该container中的children对象单独启用鼠标/指针交互，如果设为false，类似于事件冒泡，如果children中的click触发，则Container也会触发。如果一个Button是一个Container，其addChild(label)，如果Button.mouseChildren = false。则点击Button的click事件会执行，而label的click事件不会执行。即Container事件不会向children传递。
