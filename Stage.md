@@ -64,6 +64,9 @@ dragger.on('pressmove', function (evt) {
 })
 ```
 
+## snapToPixelEnabled: false
+指示显示对象是否需要全用像素来渲染，您可以将显示对象的DisplayObject/snapToPixel属性设置为false，以便在每个实例上启用/禁用此行为。
+
 ## tickOnUpdate: true
 如果为true，则在stage上的显示对象渲染之前会调用tick()方法
 
@@ -74,8 +77,13 @@ p.update = function(props) {
   if (this.tickOnUpdate) { this.tick(props); } // 判断执行this.tick
 
   if (this.dispatchEvent("drawstart", false, true) === false) { return; }
-  createjs.DisplayObject._snapToPixelEnabled = this.snapToPixelEnabled;
+
+  // 是否全用像素渲染
+  createjs.DisplayObject._snapToPixelEnabled = this.snapToPixelEnabled; 
 ```
+
+## preventSelection: true
+如果用户单击并拖动或双击画布，则禁止选择HTML页中的其他元素。这可以通过调用`preventDefault（）`来处理画布上的任何鼠标向下事件（或触摸等效事件）。
 
 ## handleEvent
 当收到Tick事件时调用阶段更新方法的默认事件处理程序。这允许您直接在ticker上将阶段实例注册为事件侦听器
