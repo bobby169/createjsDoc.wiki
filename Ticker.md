@@ -39,3 +39,13 @@ createjs.Ticker.timingMode = createjs.Ticker.RAF
 // 如果要用上面的framerate生效必须用RAF_SYNCHED, 最好createjs.Ticker.framerate设为10, 12, 15, 20, 30中的一个值，不然会有性能问题
 createjs.Ticker.timingMode = createjs.Ticker.RAF_SYNCHED
 ```
+
+## getTime( [runTime=false] ) Number static
+返回自Ticker通过`Ticker/Init`初始化以来经过的毫秒数。如果ticker尚未初始化，则返回-1。例如，您可以在时间同步动画中使用它来确定所经过的确切时间量。
+
+参数如果为true，则只会返回未暂停Ticker时经过的时间。If false, the value returned will be total time elapsed since the first tick event listener was added.
+
+## getMeasuredFPS ( [ticks] ) Number static
+Returns the actual frames / ticks per second.
+
+The actual frames / ticks per second. Depending on performance, this may differ from the target frames per second.
