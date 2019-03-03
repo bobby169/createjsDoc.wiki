@@ -49,3 +49,15 @@ createjs.Ticker.timingMode = createjs.Ticker.RAF_SYNCHED
 Returns the actual frames / ticks per second.
 
 The actual frames / ticks per second. Depending on performance, this may differ from the target frames per second.
+
+```javascript
+  _update (e) {
+    if (this._started && this.state.update) {
+      this.state.update(e)
+    }
+
+    if (this.config.showfps) {
+      this.showfps.innerHTML = Math.round(createjs.Ticker.getMeasuredFPS()) + ' fps'
+    }
+  }
+```
