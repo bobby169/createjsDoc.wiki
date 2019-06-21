@@ -29,4 +29,4 @@ p._applyFilter = function(imageData) {
 ```
 从源码可知ColorFilter主要原理就是更改图片每个像素的rgba的值。Multiplier是对当前通道颜色从0 ~ 1的一个比值，Offset是在当前色值上再加的色值，范围为-255 ~ 255。
 
-如果我们直接给图片添加新的固定色值，就把各通道的Multiplier设为0，只用Offset就行了。
+如果我们直接给图片添加新的固定色值，就把各通道的Multiplier设为0，只用Offset就行了。比如[网易这个案例](http://activity.music.163.com/hqz/index.html)
