@@ -126,7 +126,7 @@ function handleSliderChange(evt) {
 - saturation : Number 饱和度 -100 ~ 100
 - hue : Number 色相 -180 ~ 180
 
-##### 方法
+##### 实例方法
 - adjustBrightness(brightness) -255 ~ 255
 - adjustContrast(contrast)
 - adjustSaturation(saturation)
