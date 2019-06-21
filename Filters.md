@@ -1,3 +1,14 @@
+## Filter
+Base class that all filters should inherit from. Filters need to be applied to objects that have been cached using the cache method. If an object changes, please cache it again, or use updateCache. Note that the filters must be applied before caching.
+
+```javascript
+ myInstance.filters = [
+     new createjs.ColorFilter(0, 0, 0, 1, 255, 0, 0),
+     new createjs.BlurFilter(5, 5, 10)
+ ];
+ myInstance.cache(0,0, 100, 100);
+```
+
 ## ColorFilter
 对`DisplayObjects`进行着色
 
@@ -88,3 +99,19 @@ p._applyFilter = function(imageData) {
     }
 },
 ```
+
+## BlurFilter
+对DisplayObjects显示对象在canvas context 2d中运用方框模糊box blur，对webgl环境中用高斯模糊Gaussian blur。请注意，此模糊滤镜相当密集，特别是当质量设置高于1时。
+
+```javascript
+var shape = new createjs.Shape().set({x:100,y:100});
+shape.graphics.beginFill("#ff0000").drawCircle(0,0,50);
+
+var blurFilter = new createjs.BlurFilter(5, 5, 1);
+shape.filters = [blurFilter];
+var bounds = blurFilter.getBounds();
+
+shape.cache(-50+bounds.x, -50+bounds.y, 100+bounds.width, 100+bounds.height);
+```
+
+- BlurFilter ( [blurX=0]  [blurY=0]  [quality=1] )
