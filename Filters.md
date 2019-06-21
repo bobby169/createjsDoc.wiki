@@ -30,3 +30,61 @@ p._applyFilter = function(imageData) {
 从源码可知ColorFilter主要原理就是更改图片每个像素的rgba的值。Multiplier是对当前通道颜色从0 ~ 1的一个比值，Offset是在当前色值上再加的色值，范围为-255 ~ 255。
 
 如果我们直接给图片添加新的固定色值，就把各通道的Multiplier设为0，只用Offset就行了。比如[网易这个案例](http://activity.music.163.com/hqz/index.html)
+
+```javascript
+ createCanvas: function(f) {
+    this.clickObject = [];
+    var c = this;
+    for (var b = 0; b < this.canvasElement[this.gameIndex].lay3.length; b++) {
+        var a = this.getBitmap(this.canvasElement[this.gameIndex].lay3[b]);
+        a.x = 0;
+        a.y = 0;
+        this.setBitmapScaleByWidth(a, 640);
+        this.fillContentContain.addChild(a);
+        this.clickObject.push({
+            object: a,
+            name: this.canvasElement[this.gameIndex].lay3[b]
+        })
+    }
+    for (var b = 0; b < this.clickObject.length; b++) {
+        this.clickObject[b].object.imageName = this.clickObject[b].name;
+        this.clickObject[b].object.addEventListener("click", function(g) {
+            console.log(g.target.imageName);
+            if (c.sacleMode != "none") {
+                console.log("return");
+                return
+            }
+            if (c.currentColor == null) {} else {
+                var h = c.getRBGFromHex(c.currentColor);
+                if (g.target.chooseColor == c.currentColor) {
+                    h = {
+                        r: 255,
+                        g: 255,
+                        b: 255
+                    };
+                    g.target.chooseColor = null
+                } else {
+                    g.target.chooseColor = c.currentColor
+                }
+                // 改变图片颜色
+                g.target.filters = [new createjs.ColorFilter(0,0,0,1,h.r,h.g,h.b,0)];
+                g.target.cache(0, 0, g.target.image.width, g.target.image.height);
+                c.stage.update()
+            }
+        })
+    }
+    var d = this.getBitmap(this.canvasElement[this.gameIndex].lay2);
+    d.x = 0;
+    d.y = 0;
+    this.setBitmapScaleByWidth(d, 640);
+    this.fillContentContain.addChild(d);
+    var e = this.getBitmap(this.canvasElement[this.gameIndex].lay1);
+    e.x = 0;
+    e.y = 0;
+    this.setBitmapScaleByWidth(e, 640);
+    this.fillContentContain.addChild(e);
+    if (f) {
+        this.stage.update()
+    }
+},
+```
