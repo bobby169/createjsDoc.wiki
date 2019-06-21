@@ -196,3 +196,120 @@ shape.cache(-50+bounds.x, -50+bounds.y, 100+bounds.width, 100+bounds.height);
 
 #### BlurFilter ( [blurX=0]  [blurY=0]  [quality=1] )
 
+## AlphaMaskFilter
+
+Applies the alpha from the mask image (or canvas) to the target, such that the alpha channel of the result will be derived from the mask, and the RGB channels will be copied from the target. This can be used, for example, to apply an alpha mask to a display object. This can also be used to combine a JPG compressed RGB image with a PNG32 alpha mask, which can result in a much smaller file size than a single PNG32 containing ARGB.
+
+```javascript
+var box = new createjs.Shape();
+box.graphics.beginLinearGradientFill(["#000000", "rgba(0, 0, 0, 0)"], [0, 1], 0, 0, 100, 100)
+box.graphics.drawRect(0, 0, 100, 100);
+box.cache(0, 0, 100, 100);
+
+var bmp = new createjs.Bitmap("path/to/image.jpg");
+bmp.filters = [
+ new createjs.AlphaMaskFilter(box.cacheCanvas)
+];
+bmp.cache(0, 0, 100, 100);
+```
+
+#### AlphaMaskFilter ( mask )
+- mask HTMLImageElement | HTMLCanvasElement
+
+This example demonstrates revealing an image using another image as the mask. The mask is created by drawing a shape, and then caching the shape to make an image with an alpha channel. It is then applied to the image as an mask using the `AlphaMaskFilter` filter. Another copy of the image is added below with a `BlurFilter` and `ColorMatrixFilter` to make the effect cooler.
+
+```javascript
+var stage;
+var isDrawing;
+var drawingCanvas;
+var oldPt;
+var oldMidPt;
+var image;
+var bitmap;
+var maskFilter;
+var cursor;
+var text;
+var blur;
+
+function init() {
+	examples.showDistractor();
+
+	image = new Image();
+	image.onload = handleComplete;
+	image.src = "../_assets/art/flowers.jpg";
+
+	stage = new createjs.Stage("testCanvas");
+	text = new createjs.Text("Loading...", "20px Arial", "#FFF");
+	text.set({x: stage.canvas.width / 2, y: stage.canvas.height - 40});
+	text.textAlign = "center";
+}
+
+function handleComplete() {
+	examples.hideDistractor();
+	createjs.Touch.enable(stage);
+	stage.enableMouseOver();
+
+	stage.addEventListener("stagemousedown", handleMouseDown);
+	stage.addEventListener("stagemouseup", handleMouseUp);
+	stage.addEventListener("stagemousemove", handleMouseMove);
+	drawingCanvas = new createjs.Shape();
+	drawingCanvas.cache(0, 0, image.width, image.height);
+
+	bitmap = new createjs.Bitmap(image);
+	maskFilter = new createjs.AlphaMaskFilter(drawingCanvas.cacheCanvas);
+	bitmap.filters = [maskFilter];
+	bitmap.cache(0, 0, image.width, image.height);
+
+	blur = new createjs.Bitmap(image);
+	blur.filters = [new createjs.BlurFilter(24, 24, 2), new createjs.ColorMatrixFilter(new createjs.ColorMatrix(60))];
+	blur.cache(0, 0, 960, 400);
+
+	text.text = "Click and Drag to Reveal the Image.";
+
+	stage.addChild(blur, text, bitmap);
+
+	cursor = new createjs.Shape(new createjs.Graphics().beginFill("#FFFFFF").drawCircle(0, 0, 25));
+	cursor.cursor = "pointer";
+
+	stage.addChild(cursor);
+}
+
+function handleMouseDown(event) {
+	oldPt = new createjs.Point(stage.mouseX, stage.mouseY);
+	oldMidPt = oldPt;
+	isDrawing = true;
+}
+
+function handleMouseMove(event) {
+	cursor.x = stage.mouseX;
+	cursor.y = stage.mouseY;
+
+	if (!isDrawing) {
+		stage.update();
+		return;
+	}
+
+	var midPoint = new createjs.Point(oldPt.x + stage.mouseX >> 1, oldPt.y + stage.mouseY >> 1);
+
+	drawingCanvas.graphics.clear()
+			.setStrokeStyle(40, "round", "round")
+			.beginStroke("rgba(0,0,0,0.2)")
+			.moveTo(midPoint.x, midPoint.y)
+			.curveTo(oldPt.x, oldPt.y, oldMidPt.x, oldMidPt.y);
+
+	oldPt.x = stage.mouseX;
+	oldPt.y = stage.mouseY;
+
+	oldMidPt.x = midPoint.x;
+	oldMidPt.y = midPoint.y;
+
+	drawingCanvas.updateCache("source-over");
+	bitmap.updateCache();
+
+	stage.update();
+}
+
+function handleMouseUp(event) {
+	isDrawing = false;
+}
+```
