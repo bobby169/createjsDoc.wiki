@@ -100,6 +100,25 @@ p._applyFilter = function(imageData) {
 },
 ```
 
+## ColorMatrixFilter
+
+允许您执行复杂的颜色操作，例如修改饱和度saturation、亮度brightness或反向inverting。有关更改颜色的详细信息，请参见ColorMatrix。为了更容易进行颜色转换，请考虑ColorMatrix。
+
+This example creates a red circle, inverts its hue, and then saturates it to brighten it up.
+
+```javascript
+var shape = new createjs.Shape().set({x:100,y:100});
+shape.graphics.beginFill("#ff0000").drawCircle(0,0,50);
+
+var matrix = new createjs.ColorMatrix().adjustHue(180).adjustSaturation(100);
+shape.filters = [
+ new createjs.ColorMatrixFilter(matrix)
+];
+
+shape.cache(-50, -50, 100, 100);
+```
+
+
 ## BlurFilter
 对DisplayObjects显示对象在canvas context 2d中运用方框模糊box blur，对webgl环境中用高斯模糊Gaussian blur。请注意，此模糊滤镜相当密集，特别是当质量设置高于1时。
 
@@ -115,3 +134,4 @@ shape.cache(-50+bounds.x, -50+bounds.y, 100+bounds.width, 100+bounds.height);
 ```
 
 - BlurFilter ( [blurX=0]  [blurY=0]  [quality=1] )
+
