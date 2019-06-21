@@ -196,9 +196,11 @@ shape.cache(-50+bounds.x, -50+bounds.y, 100+bounds.width, 100+bounds.height);
 
 #### BlurFilter ( [blurX=0]  [blurY=0]  [quality=1] )
 
-## AlphaMaskFilter
+## AlphaMaskFilter 透明遮罩滤镜
 
 Applies the alpha from the mask image (or canvas) to the target, such that the alpha channel of the result will be derived from the mask, and the RGB channels will be copied from the target. This can be used, for example, to apply an alpha mask to a display object. This can also be used to combine a JPG compressed RGB image with a PNG32 alpha mask, which can result in a much smaller file size than a single PNG32 containing ARGB.
+
+将遮罩图像（或画布）中的alpha应用于目标target，这样结果的alpha通道将从遮罩派生，而RGB通道将从目标复制。即目标target的rgb通道不变，而alpha通道来自遮罩的image或canvas
 
 ```javascript
 var box = new createjs.Shape();
@@ -252,22 +254,28 @@ function handleComplete() {
 	stage.addEventListener("stagemousedown", handleMouseDown);
 	stage.addEventListener("stagemouseup", handleMouseUp);
 	stage.addEventListener("stagemousemove", handleMouseMove);
+
+        // 创建cache canvas
 	drawingCanvas = new createjs.Shape();
 	drawingCanvas.cache(0, 0, image.width, image.height);
 
+        // 创建最底层的图片透明通道滤镜
 	bitmap = new createjs.Bitmap(image);
 	maskFilter = new createjs.AlphaMaskFilter(drawingCanvas.cacheCanvas);
 	bitmap.filters = [maskFilter];
 	bitmap.cache(0, 0, image.width, image.height);
 
+        // 创建最顶层的图片模糊滤镜
 	blur = new createjs.Bitmap(image);
 	blur.filters = [new createjs.BlurFilter(24, 24, 2), new createjs.ColorMatrixFilter(new createjs.ColorMatrix(60))];
 	blur.cache(0, 0, 960, 400);
 
+        // 中间层文字
 	text.text = "Click and Drag to Reveal the Image.";
 
 	stage.addChild(blur, text, bitmap);
 
+        // 创建圆形鼠标
 	cursor = new createjs.Shape(new createjs.Graphics().beginFill("#FFFFFF").drawCircle(0, 0, 25));
 	cursor.cursor = "pointer";
 
@@ -291,6 +299,7 @@ function handleMouseMove(event) {
 
 	var midPoint = new createjs.Point(oldPt.x + stage.mouseX >> 1, oldPt.y + stage.mouseY >> 1);
 
+        // 移动圆形鼠标
 	drawingCanvas.graphics.clear()
 			.setStrokeStyle(40, "round", "round")
 			.beginStroke("rgba(0,0,0,0.2)")
@@ -303,6 +312,8 @@ function handleMouseMove(event) {
 	oldMidPt.x = midPoint.x;
 	oldMidPt.y = midPoint.y;
 
+        // globalCompositeOperation 属性设置或返回如何将一个源（新的）图像绘制到目标（已有）的图像上。
+        // 在目标（已有）图像上显示源（新的）图像
 	drawingCanvas.updateCache("source-over");
 	bitmap.updateCache();
 
