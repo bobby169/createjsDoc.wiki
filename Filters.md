@@ -22,7 +22,7 @@ var shape = new createjs.Shape().set({x:100,y:100});
  shape.cache(-50, -50, 100, 100);
 ```
 
-- ColorFilter ( [redMultiplier=1]  [greenMultiplier=1]  [blueMultiplier=1]  [alphaMultiplier=1]  [redOffset=0]  [greenOffset=0]  [blueOffset=0]  [alphaOffset=0] )
+#### ColorFilter ( [redMultiplier=1]  [greenMultiplier=1]  [blueMultiplier=1]  [alphaMultiplier=1]  [redOffset=0]  [greenOffset=0]  [blueOffset=0]  [alphaOffset=0] )
 
 #### 源码分析
 ```javascript
@@ -100,6 +100,32 @@ p._applyFilter = function(imageData) {
 },
 ```
 
+## ColorMatrix
+Provides helper functions for assembling a matrix for use with the ColorMatrixFilter. Most methods return the instance to facilitate chained calls.
+
+```javascript
+colorMatrix = new createjs.ColorMatrix();
+colorMatrix.adjustHue(20).adjustBrightness(50);
+var colorMatrixFilter = new createjs.ColorMatrixFilter(colorMatrix);
+bmp.filters = [colorMatrixFilter];
+
+function handleSliderChange(evt) {
+	colorMatrix.setColor(
+		sliders.brightness.value * 200 - 100,
+		sliders.contrast.value * 200 - 100,
+		sliders.saturation.value * 200 - 100,
+		sliders.hue.value * 360 - 180);
+
+	bmp.updateCache();
+	stage.update();
+}
+```
+#### ColorMatrix ( brightness, contrast,  saturation,  hue )
+- brightness: Number 亮度
+- contrast : Number 对比度
+- saturation : Number 饱和度
+- hue : Number 色相
+
 ## ColorMatrixFilter
 
 允许您执行复杂的颜色操作，例如修改饱和度saturation、亮度brightness或反向inverting。有关更改颜色的详细信息，请参见ColorMatrix。为了更容易进行颜色转换，请考虑ColorMatrix。
@@ -117,6 +143,9 @@ shape.filters = [
 
 shape.cache(-50, -50, 100, 100);
 ```
+#### ColorMatrixFilter ( matrix )
+- matrix Array | ColorMatrix
+A 4x5 matrix describing the color operation to perform. See also the ColorMatrix class.
 
 
 ## BlurFilter
@@ -133,5 +162,5 @@ var bounds = blurFilter.getBounds();
 shape.cache(-50+bounds.x, -50+bounds.y, 100+bounds.width, 100+bounds.height);
 ```
 
-- BlurFilter ( [blurX=0]  [blurY=0]  [quality=1] )
+#### BlurFilter ( [blurX=0]  [blurY=0]  [quality=1] )
 
