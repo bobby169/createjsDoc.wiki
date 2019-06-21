@@ -121,14 +121,14 @@ function handleSliderChange(evt) {
 }
 ```
 #### ColorMatrix ( brightness, contrast,  saturation,  hue )
-- brightness: Number 亮度
-- contrast : Number 对比度
-- saturation : Number 饱和度
-- hue : Number 色相
+- brightness: Number 明度 -100 ~ 100
+- contrast : Number 对比度 
+- saturation : Number 饱和度 -100 ~ 100
+- hue : Number 色相 -180 ~ 180
 
 ## ColorMatrixFilter
 
-允许您执行复杂的颜色操作，例如修改饱和度saturation、亮度brightness或反向inverting。有关更改颜色的详细信息，请参见ColorMatrix。为了更容易进行颜色转换，请考虑ColorMatrix。
+允许您执行复杂的颜色操作，例如修改饱和度saturation、明度brightness或反向inverting。有关更改颜色的详细信息，请参见ColorMatrix。为了更容易进行颜色转换，请考虑ColorMatrix。
 
 This example creates a red circle, inverts its hue, and then saturates it to brighten it up.
 
