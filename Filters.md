@@ -122,9 +122,16 @@ function handleSliderChange(evt) {
 ```
 #### ColorMatrix ( brightness, contrast,  saturation,  hue )
 - brightness: Number 明度 -100 ~ 100
-- contrast : Number 对比度 
+- contrast : Number 对比度 -100 ~ 100
 - saturation : Number 饱和度 -100 ~ 100
 - hue : Number 色相 -180 ~ 180
+
+##### 方法
+- adjustBrightness(brightness) -255 ~ 255
+- adjustContrast(contrast)
+- adjustSaturation(saturation)
+- adjustHue(hue)
+- adjustColor(brightness, contrast,  saturation,  hue)
 
 ## ColorMatrixFilter
 
