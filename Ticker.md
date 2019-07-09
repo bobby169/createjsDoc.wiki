@@ -61,3 +61,74 @@ The actual frames / ticks per second. Depending on performance, this may differ 
     }
   }
 ```
+
+## 实现一个简单的Ticker
+
+```javascript
+    // 默认值是先加速后减速的运动函数
+    const ease = (x) => {
+        return Math.sqrt(1 - Math.pow(x - 1, 2))
+    }
+    const noop = () => { }
+
+    class Animation {
+        constructor(option = {}) {
+            this.tickId = 0
+            this.value = 0
+            this.change = option.change || noop
+            this.animationEnd = option.animationEnd || noop
+        }
+
+        stop () {
+            cancelAnimationFrame(this.tickID)
+        }
+
+        to (v, time, user_ease, callback) {
+          this._to(v, this._getValue(time, 600), user_ease || ease, this.change, (value) => {
+              this.animationEnd.call(this, value)
+              callback && callback.call(this, value)
+          })
+        }
+
+        _to(value, duration, ease, onChange, onEnd) {
+            let current = this.value
+
+            let diffValue = value - current
+
+            let startTime = +new Date()
+            const toTick = () => {
+                let diffTime = +new Date() - startTime
+                if (diffTime >= duration) {
+                    //el[property] = value;
+                    onChange && onChange.call(this, value)
+                    onEnd && onEnd.call(this, value)
+                    return
+                }
+                let ratio = ease(diffTime / duration)
+                let v = current + diffValue * ratio
+
+                this.tickID = requestAnimationFrame(toTick)
+                onChange && onChange.call(this, v)
+
+            }
+            toTick()
+        }
+
+        _getValue (obj, defaultValue) {
+            return obj === void 0 ? defaultValue : obj
+        }
+    }
+
+    let dom = document.getElementById('test')
+
+    let an = new Animation({
+        change(value) {
+            dom.style.left = value + 'px'
+        },
+        animationEnd() {
+            console.info('end')
+        }
+    })
+
+    an.to(1000, 3000, createjs.Ease.sineOut)
+```
