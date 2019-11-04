@@ -1,4 +1,5 @@
 # AStar
+- [游戏算法技术博客](https://www.redblobgames.com/)
 - https://github.com/bgrins/javascript-astar
 - https://www.jianshu.com/p/c0b23e420070
 - https://blog.csdn.net/cai13160674275/article/details/52972609
