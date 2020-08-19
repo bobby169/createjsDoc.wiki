@@ -132,3 +132,31 @@ The actual frames / ticks per second. Depending on performance, this may differ 
 
     an.to(1000, 3000, createjs.Ease.sineOut)
 ```
+
+## delta (通常用dt表示)
+the delta time in seconds it took to complete the last frame
+本次与上一次tick间隔时间，因为每次tick的间隔时间有微小的差距。
+
+游戏中，常用delta代替每次tick的
+
+每次tick的增量移动距离 = 速度 * delta(时间)
+
+```javascript
+updateEnemys(e) {
+    let velY
+    this.enemyManager.each((enemy, index) => {
+      // velX = (magpie.speed * e.delta) / 1000
+      // 增量距离（每次tick） = 速度 * 间隔时间
+      velY = (enemy.speed * e.delta) / 1500
+      if (enemy.nextX >= this.game.width - enemy.width || enemy.nextX < 0) {
+        // magpie.direction *= -1
+      }
+      // magpie.nextX = magpie.x + velX * magpie.direction
+      enemy.nextY = enemy.y + velY
+      if (enemy.nextY >= this.game.height + 300) {
+        this.enemyManager.pooler.put(enemy)
+        this.enemyManager.removeAt(index)
+      }
+    })
+  },
+```
