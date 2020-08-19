@@ -135,11 +135,11 @@ The actual frames / ticks per second. Depending on performance, this may differ 
 
 ## delta (通常用dt表示)
 the delta time in seconds it took to complete the last frame
-本次与上一次tick间隔时间，因为每次tick的间隔时间有微小的差距。
+本次与上一次tick间隔时间。因为每次tick的间隔时间有微小的差距，所以是一个不断变化的值。
 
-游戏中，常用delta代替每次tick的
+游戏中，常用delta非常有用。常用来算每个tick之间sprite的移动距离。
 
-每次tick的增量移动距离 = 速度 * delta(时间)
+`每次tick的增量移动距离` = `速度` * `delta(时间)`
 
 ```javascript
 updateEnemys(e) {
