@@ -178,6 +178,7 @@ updateEnemys(e) {
 // Player.js
     update: function (dt) {
         // 根据当前加速度方向每帧更新速度
+        // 末速度Vt = Vo + at；
         if (this.accLeft) {
             this.xSpeed -= this.accel * dt;
         } else if (this.accRight) {
